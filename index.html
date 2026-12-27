@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>來自受害者的最後一條訊息 — 序章：《別回 14 樓》</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-desk: #060a14;
+      --phone-screen: #080d17;
+      --cork-base: #15120f;
+      --accent-ice: #67e8f9;
+      --accent-sky: #38bdf8;
+      --accent-red: #fb7185;
+      --accent-amber: #fbbf24;
+      --text-main: #f1f5f9;
+      --text-sub: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 16% 18%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 84% 84%, rgba(251, 113, 133, 0.08) 0%, transparent 42%),
+        var(--bg-desk);
+    }
+
+    /* Animated Rain Overlay */
+    .rain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .rain-drop {
+      position: absolute;
+      width: 1.5px;
+      background: linear-gradient(to bottom, transparent, rgba(186, 230, 253, 0.42));
+      animation: rainFall linear infinite;
+    }
+    @keyframes rainFall {
+      from { transform: translateY(-120px) rotate(12deg); opacity: 0; }
+      15% { opacity: 0.7; }
+      85% { opacity: 0.48; }
+      to { transform: translateY(110vh) rotate(12deg); opacity: 0; }
+    }
+
+    /* Root Shell */
+    .app-root {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Slim Utility Header */
+    .utility-header {
+      height: 46px;
+      flex-shrink: 0;
+      background: rgba(6, 10, 19, 0.94);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    /* Mobile Top Switcher (< 640px only) */
+    .mobile-switcher {
+      display: flex;
+      height: 46px;
+      flex-shrink: 0;
+      background: rgba(11, 18, 32, 0.98);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      z-index: 48;
+    }
+    .mob-tab {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #94a3b8;
+      position: relative;
+    }
+    .mob-tab.active {
+      color: #f8fafc;
+      background: rgba(56, 189, 248, 0.14);
+    }
+    .mob-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 16%;
+      right: 16%;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--accent-ice);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .phone-col, .nb-col {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Always-visible Side-by-Side >= 640px (extra spacious corkboard) */
+    @media (min-width: 640px) {
+      .mobile-switcher { display: none !important; }
+      .workspace {
+        padding: 10px 14px;
+        gap: 14px;
+        align-items: center;
+        justify-content: center;
+      }
+      .phone-col {
+        display: flex !important;
+        flex: 0 0 clamp(325px, 34vw, 408px);
+        height: min(100%, 840px);
+        width: auto;
+        position: relative;
+      }
+      .nb-col {
+        display: flex !important;
+        flex: 1 1 0;
+        min-width: 0;
+        height: min(100%, 840px);
+        width: auto;
+      }
+    }
+
+    /* Titanium Smartphone Hardware Frame */
+    .phone-hardware {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--phone-screen);
+      overflow: hidden;
+      transition: filter 0.3s ease;
+    }
+    @media (min-width: 640px) {
+      .phone-hardware {
+        border-radius: 40px;
+        border: 7px solid #2b3446;
+        box-shadow:
+          0 0 0 1.5px #475569,
+          0 0 0 3px #0f172a,
+          0 24px 65px rgba(0, 0, 0, 0.85),
+          0 0 36px rgba(103, 232, 249, 0.08);
+      }
+      .phone-btn-l1, .phone-btn-l2, .phone-btn-l3, .phone-btn-r {
+        position: absolute;
+        background: linear-gradient(180deg, #64748b, #1e293b);
+        border-radius: 3px;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .phone-btn-l1 { left: -4px; top: 102px; width: 4px; height: 24px; }
+      .phone-btn-l2 { left: -4px; top: 144px; width: 4px; height: 42px; }
+      .phone-btn-l3 { left: -4px; top: 198px; width: 4px; height: 42px; }
+      .phone-btn-r  { right: -4px; top: 162px; width: 4px; height: 60px; }
+    }
+    @media (max-width: 639px) {
+      .phone-btn-l1, .phone-btn-l2, .phone-btn-l3, .phone-btn-r { display: none; }
+    }
+
+    .crack-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 46;
+      opacity: 0.28;
+    }
+    .glass-raindrop {
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 45;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(186,230,253,0.08) 60%, transparent 100%);
+      border: 1px solid rgba(255,255,255,0.16);
+      opacity: 0.55;
+    }
+    .flashlight-beam {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 43;
+      background: radial-gradient(circle at 50% 88%, rgba(254, 243, 199, 0.34) 0%, rgba(253, 230, 138, 0.1) 42%, transparent 72%);
+      transition: opacity 0.25s ease;
+    }
+    .low-bat-flicker {
+      animation: batFlicker 3.6s infinite;
+    }
+    @keyframes batFlicker {
+      0%, 92%, 100% { filter: brightness(0.84); }
+      94% { filter: brightness(0.55); }
+      96% { filter: brightness(0.82); }
+      98% { filter: brightness(0.6); }
+    }
+
+    .dynamic-island {
+      height: 24px;
+      min-width: 82px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+    }
+    .dynamic-island.expanded {
+      min-width: 175px;
+      max-width: 225px;
+      background: #090e1a;
+      border-color: rgba(251, 113, 133, 0.78);
+      box-shadow: 0 0 18px rgba(251, 113, 133, 0.45);
+    }
+
+    /* ============================================================
+     * Zoomable & Pannable Detective Corkboard (2200 x 1500 Logical)
+     * ============================================================ */
+    .cork-shell {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #0d1320;
+    }
+    @media (min-width: 640px) {
+      .cork-shell {
+        border-radius: 22px;
+        border: 2px solid #354155;
+        box-shadow:
+          0 24px 65px rgba(0, 0, 0, 0.8),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+      }
+    }
+
+    .board-viewport {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+      background-color: #161412;
+      background-image:
+        radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 0);
+      background-size: 28px 28px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      box-shadow: inset 0 0 54px rgba(0, 0, 0, 0.72);
+    }
+    .board-viewport.panning {
+      cursor: grabbing;
+    }
+
+    /* Fixed-size logical canvas transformed with translate(panX, panY) scale(zoom) */
+    .board-surface {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2200px;
+      height: 1500px;
+      transform-origin: 0 0;
+      will-change: transform;
+      background-color: #1b1713;
+      background-image:
+        radial-gradient(rgba(214, 179, 132, 0.14) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(103, 232, 249, 0.05) 1px, transparent 1px),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.015), rgba(0, 0, 0, 0.25));
+      background-size: 40px 40px, 160px 160px, 100% 100%;
+      border: 2px dashed rgba(148, 163, 184, 0.2);
+      box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.55);
+    }
+
+    .board-card {
+      position: absolute;
+      width: 248px;
+      background: #131c2b;
+      border: 1.5px solid rgba(148, 163, 184, 0.36);
+      border-radius: 14px;
+      padding: 18px 14px 12px 14px;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.58);
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: box-shadow 0.16s ease, border-color 0.16s ease;
+      z-index: 15;
+    }
+    .board-card.selected {
+      border-color: var(--accent-ice);
+      box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.28), 0 16px 34px rgba(0, 0, 0, 0.72);
+    }
+    .board-card.sticky {
+      width: 232px;
+      background: #3f3314;
+      border-color: rgba(251, 191, 36, 0.65);
+      color: #fef3c7;
+    }
+    .board-card.dragging {
+      cursor: grabbing;
+      z-index: 60 !important;
+      transform: scale(1.03) rotate(0deg) !important;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85), 0 0 0 2.5px rgba(103, 232, 249, 0.72);
+    }
+    .board-card.linking-src {
+      border: 2.5px solid #fbbf24;
+      box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.32), 0 0 28px rgba(251, 113, 133, 0.35);
+      z-index: 45;
+    }
+    .board-card.crossed {
+      opacity: 0.72;
+      border-color: rgba(251, 113, 133, 0.75);
+    }
+    .board-card.crossed .card-body-text {
+      text-decoration: line-through;
+      text-decoration-color: #fb7185;
+      text-decoration-thickness: 2.2px;
+      color: #94a3b8;
+    }
+    .fake-stamp {
+      position: absolute;
+      right: 10px;
+      top: 28px;
+      transform: rotate(-13deg);
+      border: 2.5px solid #fb7185;
+      color: #fb7185;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: rgba(11, 17, 28, 0.85);
+      pointer-events: none;
+    }
+
+    .pushpin {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.75), inset 0 2px 3px rgba(255, 255, 255, 0.6);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .pin-red { background: radial-gradient(circle at 35% 35%, #fda4af, #e11d48 70%, #881337); }
+    .pin-amber { background: radial-gradient(circle at 35% 35%, #fde68a, #d97706 70%, #78350f); }
+    .pin-cyan { background: radial-gradient(circle at 35% 35%, #cffafe, #0284c7 70%, #0c4a6e); }
+    .pin-gold { background: radial-gradient(circle at 35% 35%, #fef08a, #eab308 70%, #713f12); }
+
+    /* Smooth scrollbars */
+    .scroll-y {
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroll-y::-webkit-scrollbar { width: 7px; height: 7px; }
+    .scroll-y::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.45); }
+    .scroll-y::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.38); border-radius: 99px; }
+
+    .glass {
+      background: rgba(19, 28, 43, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+    }
+
+    /* Animations */
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -44; }
+    }
+    .dash-flow { animation: dashFlow 1.05s linear infinite; }
+
+    @keyframes blinkRed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .blink-red { animation: blinkRed 1.2s ease-in-out infinite; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .shake { animation: shake 0.42s ease-in-out both; }
+
+    @keyframes redFlash {
+      0% { background: rgba(225, 29, 72, 0.45); }
+      100% { background: rgba(225, 29, 72, 0); }
+    }
+    .vignette-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 250;
+      animation: redFlash 0.65s ease-out forwards;
+    }
+
+    @keyframes policeSiren {
+      0%, 100% { box-shadow: inset 0 0 80px rgba(239, 68, 68, 0.32); }
+      50% { box-shadow: inset 0 0 80px rgba(59, 130, 246, 0.35); }
+    }
+    .siren-overlay { animation: policeSiren 1s ease-in-out infinite; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.22s ease-out forwards; }
+
+    @keyframes waveBar {
+      0%, 100% { height: 20%; }
+      50% { height: 95%; }
+    }
+    .wave-bar.playing { animation: waveBar 0.65s ease-in-out infinite; }
+
+    /* Photo 380ms long-press pan viewport */
+    .pan-viewport {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #020617;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      border: 2.5px solid transparent;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .pan-viewport.pan-unlocked {
+      cursor: grabbing;
+      border-color: var(--accent-ice);
+      box-shadow: inset 0 0 28px rgba(103, 232, 249, 0.38);
+    }
+    .pan-canvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      will-change: transform;
+    }
+    .hotspot-btn {
+      position: absolute;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .hotspot-btn.found {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.22);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+    }
+    .hold-ring-wrap {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      margin-left: -32px;
+      margin-top: -32px;
+      pointer-events: none;
+      z-index: 40;
+    }
+    @keyframes scanPing {
+      0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.3); opacity: 0; }
+    }
+    .scan-ring {
+      position: absolute;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: 3px solid var(--accent-ice);
+      pointer-events: none;
+      animation: scanPing 0.65s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Animated Rain Background -->
+  <div id="rainLayer" class="rain-layer"></div>
+  <div id="flashLayer" class="hidden vignette-flash"></div>
+
+  <!-- Atmospheric Rainy-Night Opening Overlay -->
+  <div id="openingOverlay" class="fixed inset-0 z-[300] bg-slate-950/94 backdrop-blur-sm flex items-center justify-center p-5">
+    <div class="w-full max-w-[540px] rounded-3xl bg-slate-900/94 border border-slate-700/80 shadow-2xl p-6 sm:p-8 space-y-5 fade-up">
+      <div class="flex items-center gap-2 text-[13.5px] font-bold text-rose-400 tracking-wider">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 blink-red"></span>
+        颱風夜・凌晨 02:17・晴嵐寓所 14F 巷口
+      </div>
+      <h1 class="text-[24px] sm:text-[28px] font-black text-white leading-tight">
+        來自受害者的最後一條訊息<br />
+        <span class="text-cyan-300 text-[20px] sm:text-[22px]">序章：《別回 14 樓》</span>
+      </h1>
+      <p class="text-[15.5px] text-slate-200 leading-relaxed">
+        凌晨 02:17，積水的巷口裡，一隻摔裂螢幕的手機瘋狂震動。你撿起來，背殼還帶著受害者林語涵的體溫。
+      </p>
+      <div class="rounded-2xl p-4 bg-rose-950/45 border border-rose-500/50 text-[15px] text-rose-100 leading-relaxed">
+        <div class="text-[12.5px] font-bold text-rose-300 mb-1">系統鎖定畫面備忘</div>
+        「如果這支手機不在我手上，代表我沒逃出來。電量撐不了多久，別相信群組裡說的每一句話……<strong>他還在 14 樓。</strong>」
+      </div>
+      <button id="startGameBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 text-white text-[17px] font-black shadow-lg shadow-sky-900/60 active:scale-[0.98] transition">
+        點亮螢幕，解鎖手機
+      </button>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div id="globalToast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 w-[92%] max-w-[440px] z-[260] pointer-events-none">
+    <div class="rounded-2xl px-4 py-3 bg-slate-900/95 border border-cyan-300/70 shadow-2xl flex items-center gap-3">
+      <span id="toastEmoji" class="text-xl shrink-0">🔎</span>
+      <div class="min-w-0 flex-1">
+        <div id="toastTitle" class="text-[13.5px] font-bold text-cyan-300 leading-tight">提示</div>
+        <div id="toastText" class="text-[14.5px] text-slate-100 leading-snug mt-0.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Incoming Call Takeover -->
+  <div id="incomingCallModal" class="hidden fixed inset-0 z-[270] bg-slate-950/96 backdrop-blur-md flex flex-col items-center justify-between py-14 px-6">
+    <div class="text-center space-y-2 mt-8">
+      <div class="text-[14px] font-bold text-rose-400 blink-red">● 未知號碼來電中…</div>
+      <div class="text-[34px] font-black text-white tracking-wider">未知號碼</div>
+      <div class="text-[15px] text-slate-400">發話位置：無法辨識（訊號極弱）</div>
+    </div>
+    <div id="callTranscriptBox" class="hidden w-full max-w-[400px] rounded-2xl p-4 bg-slate-900 border border-rose-500/50 text-[15.5px] text-rose-100 leading-relaxed text-center">
+      「……別相信 1402……他有……門禁備份卡……<strong class="text-amber-300">水塔後面</strong>……（呼吸與忙音）」
+    </div>
+    <div id="callActions" class="flex items-center justify-center gap-12 mb-8">
+      <button id="declineCallBtn" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-500 text-white text-2xl shadow-lg flex items-center justify-center active:scale-90 transition" title="掛斷">✕</button>
+      <button id="answerCallBtn" class="w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white text-2xl shadow-lg flex items-center justify-center animate-pulse active:scale-90 transition" title="接聽">📞</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-[240] bg-slate-950/96 flex flex-col">
+    <div class="px-4 py-3 bg-slate-900 border-b border-slate-700 flex items-center justify-between gap-2 shrink-0">
+      <h3 id="lightboxTitle" class="text-[16.5px] font-bold text-slate-100 truncate">相片放大檢視</h3>
+      <button id="closeLightboxBtn" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-[14.5px] font-bold shrink-0">✕ 關閉</button>
+    </div>
+    <div id="lightboxMount" class="flex-1 min-h-0 flex flex-col"></div>
+  </div>
+
+  <!-- Yarn Link Edit Modal -->
+  <div id="linkEditModal" class="hidden fixed inset-0 z-[250] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-[340px] rounded-2xl bg-slate-900 border border-amber-400/55 p-5 shadow-2xl space-y-3 fade-up">
+      <h3 class="text-[17px] font-black text-white">編輯紅線註記</h3>
+      <input id="linkLabelInput" type="text" maxlength="16" class="w-full rounded-xl px-3.5 py-2.5 bg-slate-950 border border-slate-600 text-[15px] text-white focus:outline-none focus:border-cyan-400" placeholder="例如：⚡ 時間矛盾" />
+      <div class="flex gap-2">
+        <button id="deleteLinkBtn" class="px-3.5 py-2.5 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-[14.5px] font-bold">刪除線</button>
+        <button id="cancelLinkEditBtn" class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-[14.5px] font-bold">取消</button>
+        <button id="saveLinkEditBtn" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-[14.5px] font-bold">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-[265] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="rounded-2xl bg-slate-900 border border-rose-500/50 p-5 w-full max-w-[360px] shadow-2xl fade-up">
+      <h3 class="text-[19px] font-black text-slate-100 mb-2">確定要重新開始嗎？</h3>
+      <p class="text-[15px] text-slate-300 leading-relaxed mb-5">將清除所有訊息對話、線索卡片位置、視窗縮放、紅線連線、便利貼、電量與存檔進度。</p>
+      <div class="flex gap-2.5">
+        <button id="cancelResetBtn" class="flex-1 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-[15px] font-bold">取消</button>
+        <button id="confirmResetBtn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[15px] font-bold">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div class="app-root">
+    <!-- Slim Utility Header -->
+    <header class="utility-header">
+      <div class="min-w-0 flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-rose-500 blink-red shrink-0"></span>
+        <span class="text-[14.5px] sm:text-[15.5px] font-black text-slate-100 truncate">來自受害者的最後一條訊息《別回 14 樓》</span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerHearts" class="text-[15px] tracking-tight" title="警方信任值">❤️❤️❤️</span>
+        <button id="soundToggleBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[15px] flex items-center justify-center transition" title="音效開關">🔊</button>
+        <button id="resetSaveBtn" class="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-rose-900/65 border border-slate-600 text-[13px] font-bold text-slate-200 transition">重新開始</button>
+      </div>
+    </header>
+
+    <!-- Narrow Screen Switcher (< 640px only) -->
+    <nav class="mobile-switcher" aria-label="切換手機與筆記本">
+      <button id="mobTabPhone" class="mob-tab active">📱 手機</button>
+      <button id="mobTabNb" class="mob-tab">
+        📌 筆記本
+        <span id="mobNbBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-rose-600 text-white text-[12px] font-black">0</span>
+      </button>
+    </nav>
+
+    <!-- Side-by-Side Workspace (>= 640px) -->
+    <div class="workspace">
+      <!-- LEFT PANE: Titanium Smartphone -->
+      <section id="phoneCol" class="phone-col">
+        <div class="phone-btn-l1"></div>
+        <div class="phone-btn-l2"></div>
+        <div class="phone-btn-l3"></div>
+        <div class="phone-btn-r"></div>
+
+        <div id="phoneHardware" class="phone-hardware">
+          <svg class="crack-svg" viewBox="0 0 410 820" preserveAspectRatio="none">
+            <g stroke="rgba(226,232,240,0.52)" stroke-width="1.2" fill="none">
+              <path d="M 385 28 L 336 86 L 308 118 L 292 174" />
+              <path d="M 336 86 L 382 128" />
+              <path d="M 308 118 L 270 100 L 232 124" />
+              <path d="M 18 730 L 62 695 L 96 655 L 72 608" />
+              <path d="M 62 695 L 128 716" />
+            </g>
+          </svg>
+          <div class="glass-raindrop w-2.5 h-2.5 top-20 left-8"></div>
+          <div class="glass-raindrop w-2 h-2 top-44 right-10"></div>
+          <div class="glass-raindrop w-3 h-3 bottom-36 left-14"></div>
+          <div class="glass-raindrop w-2 h-2 bottom-24 right-12"></div>
+          <div id="flashlightOverlay" class="flashlight-beam opacity-0"></div>
+
+          <!-- Status Bar -->
+          <header id="phoneStatusBar" class="relative z-40 h-11 px-3.5 flex items-center justify-between bg-slate-950/90 border-b border-white/10 shrink-0 text-[13px]">
+            <div class="font-bold text-slate-100 w-11">02:17</div>
+            <div id="dynamicIsland" class="dynamic-island">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-900 ring-1 ring-slate-700 shrink-0"></span>
+              <span id="islandLabel" class="text-[11px] font-bold text-rose-300 hidden truncate"></span>
+            </div>
+            <div class="flex items-center justify-end gap-1 font-bold w-16 relative">
+              <span id="batDeltaTip" class="hidden absolute -bottom-5 right-0 text-[11px] font-black text-rose-400"></span>
+              <span id="batPercentText" class="text-[12.5px] text-emerald-400">58%</span>
+              <span class="inline-block w-5 h-2.5 border border-current rounded-[3px] p-[1px]">
+                <span id="batBarFill" class="block h-full w-[58%] bg-emerald-400 rounded-[1px]"></span>
+              </span>
+            </div>
+          </header>
+
+          <!-- Phone Screen -->
+          <main id="phoneScreen" class="relative z-30 flex-1 min-h-0 flex flex-col overflow-hidden"></main>
+
+          <!-- Bottom Home Indicator Bar -->
+          <footer id="phoneBottomBar" class="relative z-40 h-11 px-3.5 flex items-center justify-between bg-slate-950/94 border-t border-white/10 shrink-0">
+            <button id="phoneBackBtn" class="px-2.5 py-1 rounded-lg text-[14px] font-bold text-slate-200 hover:bg-white/10 transition">‹ 返回</button>
+            <button id="phoneHomeBarBtn" class="w-24 h-5 flex items-center justify-center group" title="返回桌面">
+              <span class="w-20 h-1.5 rounded-full bg-slate-300/75 group-hover:bg-white transition"></span>
+            </button>
+            <button id="phonePowerSaveBtn" class="px-2 py-1 rounded-lg text-[12px] font-bold border border-slate-600 text-slate-300 hover:bg-white/10 transition" title="切換省電模式">省電</button>
+          </footer>
+        </div>
+      </section>
+
+      <!-- RIGHT PANE: Spacious Zoomable & Pannable Detective Corkboard -->
+      <aside id="nbCol" class="nb-col hidden">
+        <div class="cork-shell">
+          <!-- 4 Clean Tabs (NO spoiler counters!) -->
+          <div class="flex border-b border-slate-700/80 bg-slate-950/95 shrink-0">
+            <button data-nbtab="board" class="nb-tab-btn flex-1 py-2.5 text-[14px] sm:text-[14.5px] font-bold transition border-b-[3px]">線索板</button>
+            <button data-nbtab="timeline" class="nb-tab-btn flex-1 py-2.5 text-[14px] sm:text-[14.5px] font-bold transition border-b-[3px]">時間軸</button>
+            <button data-nbtab="suspects" class="nb-tab-btn flex-1 py-2.5 text-[14px] sm:text-[14.5px] font-bold transition border-b-[3px]">人物檔案</button>
+            <button data-nbtab="report" class="nb-tab-btn flex-1 py-2.5 text-[14px] sm:text-[14.5px] font-bold transition border-b-[3px]">通報警方</button>
+          </div>
+          <!-- Notebook Content -->
+          <div id="nbBody" class="relative flex-1 min-h-0 flex flex-col overflow-hidden"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. ICON_URLS (replace empty strings with online PNG URLs if desired)
+     *************************************************************************/
+    const ICON_URLS = {
+      messages: '',
+      photos: '',
+      notes: '',
+      voice: '',
+      calls: '',
+      mail: '',
+      calendar: '',
+      police: ''
+    };
+
+    const APP_SVGS = {
+      messages: `<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gM)"/><path d="M15 20c0-3.3 2.7-6 6-6h22c3.3 0 6 2.7 6 6v16c0 3.3-2.7 6-6 6H29l-9 8v-8h-1c-2.2 0-4-1.8-4-4V20z" fill="#e0f2fe"/><circle cx="24" cy="28" r="2.7" fill="#0284c7"/><circle cx="32" cy="28" r="2.7" fill="#0284c7"/><circle cx="40" cy="28" r="2.7" fill="#0284c7"/></svg>`,
+      photos: `<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gP)"/><rect x="12" y="15" width="40" height="34" rx="6" fill="#1e293b" stroke="#67e8f9" stroke-width="2.4"/><circle cx="24" cy="26" r="4" fill="#a5f3fc"/><path d="M14 44l12-12 8 8 6-6 10 10v2a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3v-2z" fill="#38bdf8" opacity="0.88"/></svg>`,
+      notes: `<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gN)"/><rect x="15" y="11" width="34" height="42" rx="5" fill="#f8fafc"/><rect x="15" y="11" width="34" height="10" rx="4" fill="#f59e0b"/><path d="M22 29h20M22 36h20M22 43h13" stroke="#475569" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+      voice: `<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="gV" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gV)"/><g fill="#fb7185"><rect x="14" y="27" width="4" height="10" rx="2"/><rect x="22" y="18" width="4" height="28" rx="2"/><rect x="30" y="12" width="4" height="40" rx="2"/><rect x="38" y="20" width="4" height="24" rx="2"/><rect x="46" y="26" width="4" height="12" rx="2"/></g></svg>`,
+      calls: `<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gC)"/><path d="M22 18c2-1 5 0 6 3l2 5c.5 1.5 0 3-1 4l-2 2c2 4 6 8 10 10l2-2c1-1 2.5-1.5 4-1l5 2c3 1 4 4 3 6l-2 3c-2 3-7 3-13 0-8-4-16-12-20-20-3-6-3-11 0-13l3-2z" fill="#ecfdf5"/></svg>`,
+      mail: `<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="gE" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b82f6"/><stop offset="100%" stop-color="#1e3a8a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gE)"/><rect x="12" y="18" width="40" height="28" rx="4" fill="#eff6ff"/><path d="M13 20l19 14 19-14" fill="none" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      calendar: `<svg viewBox="0 0 64 64" class="w-full h-full"><rect width="64" height="64" rx="15" fill="#e2e8f0"/><rect x="10" y="13" width="44" height="39" rx="6" fill="#0f172a"/><rect x="10" y="13" width="44" height="13" rx="5" fill="#ef4444"/><text x="32" y="45" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="900">14</text></svg>`,
+      police: `<svg viewBox="0 0 64 64" class="w-full h-full"><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gR)"/><path d="M32 12l18 7v13c0 11-7.5 18-18 20.5C21.5 50 14 43 14 32V19l18-7z" fill="#ffe4e6"/><text x="32" y="38" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="900">110</text></svg>`
+    };
+
+    function renderIcon(k) {
+      if (ICON_URLS[k]) {
+        return `<img src="${ICON_URLS[k]}" alt="${k}" class="w-full h-full object-cover rounded-[15px]" onerror="this.style.display='none';" />`;
+      }
+      return APP_SVGS[k] || '';
+    }
+
+    /*************************************************************************
+     * 2. Web Audio API Sound Engine (No external audio files)
+     *************************************************************************/
+    const AudioSys = {
+      ctx: null,
+      rainGain: null,
+      started: false,
+      muted: false,
+      ringTimer: null,
+
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === 'suspended') this.ctx.resume();
+        if (!this.started && !this.muted) this.startRainAmbience();
+      },
+
+      setMuted(m) {
+        this.muted = m;
+        if (this.rainGain && this.ctx) {
+          this.rainGain.gain.setTargetAtTime(m ? 0 : 0.032, this.ctx.currentTime, 0.25);
+        } else if (!m && this.ctx && !this.started) {
+          this.startRainAmbience();
+        }
+        if (m) this.stopRingtone();
+      },
+
+      startRainAmbience() {
+        if (!this.ctx || this.started) return;
+        try {
+          const bufferSize = this.ctx.sampleRate * 2;
+          const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0;
+          for (let i = 0; i < bufferSize; i++) {
+            const white = Math.random() * 2 - 1;
+            b0 = 0.997 * b0 + white * 0.029;
+            b1 = 0.985 * b1 + white * 0.032;
+            b2 = 0.950 * b2 + white * 0.048;
+            data[i] = (b0 + b1 + b2 + white * 0.02) * 0.35;
+          }
+          const src = this.ctx.createBufferSource();
+          src.buffer = buffer;
+          src.loop = true;
+          const filt = this.ctx.createBiquadFilter();
+          filt.type = 'lowpass';
+          filt.frequency.value = 520;
+          const g = this.ctx.createGain();
+          g.gain.value = this.muted ? 0 : 0.032;
+          src.connect(filt);
+          filt.connect(g);
+          g.connect(this.ctx.destination);
+          src.start();
+          this.rainGain = g;
+          this.started = true;
+        } catch (e) {}
+      },
+
+      tone(freq, dur = 0.08, type = 'sine', vol = 0.07, endFreq = null) {
+        if (this.muted || !this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const o = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          o.type = type;
+          o.frequency.setValueAtTime(freq, now);
+          if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+          g.gain.setValueAtTime(vol, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          o.connect(g);
+          g.connect(this.ctx.destination);
+          o.start(now);
+          o.stop(now + dur);
+        } catch (e) {}
+      },
+
+      tap() { this.init(); this.tone(620, 0.035, 'triangle', 0.04, 420); },
+      send() { this.init(); this.tone(540, 0.07, 'sine', 0.06, 860); },
+      receive() {
+        this.init();
+        this.tone(860, 0.08, 'sine', 0.07);
+        setTimeout(() => this.tone(1180, 0.14, 'sine', 0.06), 60);
+      },
+      clue() {
+        this.init();
+        this.tone(740, 0.09, 'triangle', 0.08);
+        setTimeout(() => this.tone(1108, 0.22, 'sine', 0.08), 80);
+      },
+      unlock() {
+        this.init();
+        this.tone(523, 0.09, 'sine', 0.075);
+        setTimeout(() => this.tone(659, 0.09, 'sine', 0.075), 70);
+        setTimeout(() => this.tone(784, 0.22, 'sine', 0.085), 140);
+      },
+      holdReady() {
+        this.init();
+        this.tone(520, 0.05, 'sine', 0.08, 780);
+        setTimeout(() => this.tone(980, 0.07, 'triangle', 0.07), 50);
+      },
+      error() {
+        this.init();
+        this.tone(135, 0.26, 'sawtooth', 0.1, 82);
+        if (navigator.vibrate) navigator.vibrate([70, 35, 70]);
+      },
+      link() {
+        this.init();
+        this.tone(420, 0.1, 'triangle', 0.08);
+        setTimeout(() => this.tone(680, 0.24, 'triangle', 0.09), 75);
+      },
+      heartbeat() {
+        this.init();
+        this.tone(62, 0.14, 'sine', 0.18, 42);
+        setTimeout(() => this.tone(54, 0.16, 'sine', 0.15, 36), 190);
+      },
+      shutdown() {
+        this.init();
+        this.tone(440, 0.65, 'sawtooth', 0.09, 55);
+        if (navigator.vibrate) navigator.vibrate([120, 50, 220]);
+      },
+      startRingtone() {
+        this.init();
+        this.stopRingtone();
+        const burst = () => {
+          this.tone(740, 0.16, 'sine', 0.09);
+          setTimeout(() => this.tone(880, 0.18, 'sine', 0.09), 180);
+        };
+        burst();
+        this.ringTimer = setInterval(burst, 1500);
+      },
+      stopRingtone() {
+        if (this.ringTimer) {
+          clearInterval(this.ringTimer);
+          this.ringTimer = null;
+        }
+      },
+      playVoice(kind) {
+        this.init();
+        if (this.muted || !this.ctx) return;
+        if (kind === 'v1') {
+          this.tone(240, 0.35, 'triangle', 0.06, 160);
+          setTimeout(() => this.tone(110, 0.14, 'square', 0.08, 55), 550);
+        } else if (kind === 'v2') {
+          this.tone(360, 0.4, 'sine', 0.05, 320);
+          setTimeout(() => this.tone(300, 0.35, 'sine', 0.05, 250), 460);
+        } else {
+          this.tone(190, 0.45, 'sawtooth', 0.04, 150);
+          setTimeout(() => this.tone(1200, 0.08, 'square', 0.06), 600);
+          setTimeout(() => this.tone(90, 0.25, 'triangle', 0.08, 50), 900);
+        }
+      },
+      sirenWin() {
+        this.init();
+        [620, 840, 620, 840].forEach((f, i) => {
+          setTimeout(() => this.tone(f, 0.35, 'sine', 0.075), i * 320);
+        });
+      }
+    };
+
+    /*************************************************************************
+     * 3. Complete Clues & Smart Contradiction Dictionary
+     *************************************************************************/
+    const ALL_CLUES = [
+      { id: 'm_bf_suicide', source: '鄰里群/周', kind: 'fake', time: '01:20', person: '周明德', title: '「精神不穩南下散心」', text: '周明德與群組聲稱林語涵因欠債精神不穩，01:20 傳告別訊息「我累了。」說要南下散心。' },
+      { id: 'm_janitor_power', source: '公告/總幹事', kind: 'fake', time: '01:15', person: '陳國偉', title: '「01:15 例行跳電維護」', text: '公告與陳國偉起初皆稱 01:15 只是例行維修停電，與失蹤無關。' },
+      { id: 'm_ex_lie', source: '許哲豪', kind: 'fake', time: '01:05', person: '許哲豪', title: '前男友謊稱未曾上樓', text: '許哲豪一開口就否認今晚來過晴嵐寓所，堅稱自己整晚都在公司加班。' },
+      { id: 'c_photo_1404', source: '相簿 P1', kind: 'core', time: '09/04', person: '周明德', title: '1404 暗門與銀錶袖影', text: '〈14F 走廊與 1404 暗門〉拍到通往 1402 的暗門縫隙與右腕圓形銀錶身影。' },
+      { id: 'c_living_bag', source: '相簿 P2', kind: 'core', time: '01:16', person: '周明德', title: '仁安診所紙袋與藍色鞋套', text: '〈1401 客廳凌晨現場〉地面掉落仁安診所紙袋與揉皺的藍色鞋套碎屑。' },
+      { id: 'c_m03_box', source: '相簿 P3', kind: 'core', time: '01:14', person: '周明德', title: '陽台總電箱 M-03 模組', text: '〈陽台總電箱與 M-03 模組〉顯示遠端斷電器遭 M-03 副主委權限手動切斷。' },
+      { id: 'c_desk_note', source: '相簿 P4', kind: 'core', time: '01:19', person: '林語涵', title: '書桌便條：手機殼裂痕警告', text: '〈書桌便條與手機殼裂痕〉留下急促筆跡：「若我突然消失，快查 1402 醫生。」' },
+      { id: 'c_fake_bye', source: '備忘錄', kind: 'core', time: '01:20', person: '林語涵', title: '「從不用句號結尾」', text: '語涵備忘寫明她傳訊「從不用句號結尾」，但 01:20 告別訊息卻以句號結尾。' },
+      { id: 'c_note_rule', source: '加密筆記', kind: 'core', time: '01:24', person: '周明德', title: '防身暗號：右腕銀錶鄰居', text: '加密筆記（1028）記下：「最怕的不是前男友，是帶消毒水味的 1402 醫生。」' },
+      { id: 'c_audio_closet', source: '錄音 01:28', kind: 'core', time: '01:28', person: '周明德', title: '衣櫃錄音：溫水加助眠藥', text: '錄音傳來男聲低語「溫水裡只是加了點助眠藥」，伴隨 M-03 刷卡嗶聲與消毒水聲。' },
+      { id: 'c_voicemail_tower', source: '通話紀錄', kind: 'fact', time: '02:11', person: '林語涵', title: '「水塔後面…0217」', text: '未知號碼留言：「我在頂樓水塔後面……錄音密碼 0217……」' },
+      { id: 'c_janitor_card', source: '郵件', kind: 'core', time: '01:14', person: '周明德', title: 'M-03 副主委卡遠端斷電', text: '維修通報證實：01:14 是由「M-03 副主委卡」手動切斷 14 樓電梯與走廊電源。' },
+      { id: 'c_hush_money', source: '郵件', kind: 'fact', time: '10/26', person: '江欣怡', title: '30 萬封口信', text: '江欣怡寄信央求語涵別曝光 1404 舊案，承認收了建商 30 萬協助低調轉賣。' },
+      { id: 'c_email_draft', source: '郵件草稿', kind: 'core', time: '00:55', person: '林語涵', title: '刑事局匿名檢舉信草稿', text: '語涵草擬檢舉信，控告 1402 醫師周明德誤開過量鎮靜劑並偽造瓦斯意外。' },
+      { id: 'c_zhou_slip', source: '周明德私訊', kind: 'core', time: '02:22', person: '周明德', title: '周明德卸下偽裝威脅', text: '遭出示鐵證後，周明德露出真面目：「藍點就在一樓轉角了喔，要不要上來擦乾？」' },
+      { id: 'c_ex_alibi', source: '許哲豪私訊', kind: 'fact', time: '01:12', person: '許哲豪', title: '目擊黑帽白袖與消毒水', text: '許哲豪坦承 01:05 來送薑茶，01:12 聽到拖行聲與消毒水味，看見黑帽白袖男子閃進暗門。' },
+      { id: 'c_bestie_call', source: '江欣怡私訊', kind: 'fact', time: '01:28', person: '江欣怡', title: '「拿萬用卡開門的醫生」', text: '江欣怡交代 KTV 不在場證明，並轉述語涵喘氣說：「拿萬用卡開門的是 1402 醫生！」' },
+      { id: 'c_janitor_truth', source: '陳國偉私訊', kind: 'core', time: '01:14', person: '陳國偉', title: '總幹事反水與藍色證件帶', text: '陳國偉承認受周明德威脅而隱瞞斷電，並交出在逃生梯撿到的仁安診所藍色證件帶。' }
+    ];
+
+    const CLUE_MAP = Object.fromEntries(ALL_CLUES.map(c => [c.id, c]));
+
+    const CORE_EVIDENCE_IDS = [
+      'c_photo_1404', 'c_living_bag', 'c_m03_box', 'c_desk_note',
+      'c_fake_bye', 'c_note_rule', 'c_audio_closet', 'c_janitor_card',
+      'c_email_draft', 'c_zhou_slip', 'c_janitor_truth'
+    ];
+
+    const LINK_DICT = [
+      { a: 'm_bf_suicide', b: 'c_fake_bye', kind: 'contra', label: '⚡ 偽造訊息' },
+      { a: 'm_bf_suicide', b: 'c_note_rule', kind: 'contra', label: '⚡ 暗號打臉' },
+      { a: 'm_bf_suicide', b: 'c_email_draft', kind: 'contra', label: '⚡ 動機矛盾' },
+      { a: 'm_janitor_power', b: 'c_janitor_card', kind: 'contra', label: '⚡ 遠端斷電' },
+      { a: 'm_janitor_power', b: 'c_m03_box', kind: 'contra', label: '⚡ 遠端斷電' },
+      { a: 'm_janitor_power', b: 'c_janitor_truth', kind: 'contra', label: '⚡ 時間矛盾' },
+      { a: 'm_ex_lie', b: 'c_ex_alibi', kind: 'contra', label: '⚡ 時間矛盾' },
+      { a: 'c_living_bag', b: 'c_audio_closet', kind: 'contra', label: '⚡ 物證打臉' },
+      { a: 'c_photo_1404', b: 'c_zhou_slip', kind: 'contra', label: '⚡ 門鎖矛盾' },
+      { a: 'c_m03_box', b: 'c_audio_closet', kind: 'contra', label: '⚡ 刷卡吻合' },
+      { a: 'c_desk_note', b: 'c_bestie_call', kind: 'contra', label: '⚡ 證詞呼應' }
+    ];
+
+    /*************************************************************************
+     * 4. State Management, Board View Persistence (last_msg_v5_save)
+     *************************************************************************/
+    const SAVE_KEY = 'last_msg_v5_save';
+    const BOARD_W = 2200;
+    const BOARD_H = 1500;
+    const CARD_W = 248;
+    const CARD_H = 175;
+    const MIN_ZOOM = 0.35;
+    const MAX_ZOOM = 1.6;
+
+    function defaultState() {
+      return {
+        started: false,
+        unlockedPhone: false,
+        battery: 58,
+        lowPowerMode: false,
+        flashlight: false,
+        hearts: 3,
+        status: 'playing', // 'playing' | 'won' | 'gameover'
+        muted: false,
+        foundClues: [],
+        cardPos: {},       // id -> { x, y, rot }
+        stickies: [],      // [{ id, text, x, y, rot }]
+        crossedIds: [],
+        links: [],         // [{ id, a, b, kind, label }]
+        boardView: { zoom: 0.85, panX: -40, panY: -20 },
+        unlockedSecretPhoto: false,
+        unlockedNote3: false,
+        unlockedVoice3: false,
+        events: { zhouPing: false, unknownCall: false, zhouThreat: false, warn20: false, warn10: false },
+        appSwitchCount: 0,
+        chats: {
+          group: {
+            unread: true,
+            history: [
+              { s: 'them', name: '周明德', t: '01:26', m: '大家早點休息，1401 語涵剛才傳訊說她欠債精神不穩，要南下散心了。' },
+              { s: 'them', name: '江欣怡', t: '01:29', m: '對啊…她最近真的怪怪的，前幾天還跟許哲豪吵架。' },
+              { s: 'them', name: '陳國偉', t: '01:31', m: '唉，剛才 01:15 只是例行跳電，別緊張。' }
+            ]
+          },
+          zhou: {
+            unread: true,
+            history: [
+              { s: 'them', name: '周明德', t: '01:35', m: '你撿到手機了嗎？雨很大，我是 1402 周醫師，交給我替她保管吧，別驚動警方。' }
+            ]
+          },
+          ex: {
+            unread: false,
+            history: [
+              { s: 'them', name: '許哲豪', t: '00:52', m: '妳別再鬧了，有事等我明天說。' }
+            ]
+          },
+          bestie: {
+            unread: true,
+            history: [
+              { s: 'them', name: '江欣怡', t: '01:18', m: '語涵，求妳先別把那件事說出去，明天我再去找妳好不好？' }
+            ]
+          },
+          janitor: {
+            unread: false,
+            history: [
+              { s: 'them', name: '陳國偉', t: '01:17', m: '半夜例行檢修跳電一下下，各位住戶別緊張。' }
+            ]
+          }
+        },
+        selectedSuspect: null,
+        selectedEvidence: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        const bv = parsed.boardView && typeof parsed.boardView.zoom === 'number'
+          ? {
+              zoom: Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, parsed.boardView.zoom)),
+              panX: Number.isFinite(parsed.boardView.panX) ? parsed.boardView.panX : -40,
+              panY: Number.isFinite(parsed.boardView.panY) ? parsed.boardView.panY : -20
+            }
+          : def.boardView;
+        return {
+          ...def,
+          ...parsed,
+          boardView: bv,
+          events: { ...def.events, ...(parsed.events || {}) },
+          chats: { ...def.chats, ...(parsed.chats || {}) }
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    AudioSys.muted = !!state.muted;
+
+    let phoneScreen = state.unlockedPhone ? 'home' : 'lock';
+    let phoneSub = null;
+    let pinTarget = null;
+    let pinBuffer = '';
+    let calMonth = 'sep';
+    let nbTab = 'board';
+    let mobileView = 'phone';
+    let unreadNb = 0;
+    let selectedCardId = null;
+    let linkMode = false;
+    let linkSrcId = null;
+    let liveCursorLogical = null;
+    let showLinksBar = false;
+    let editingLinkId = null;
+    let reportBanner = null;
+    let typingThread = null;
+    let playingVoiceId = null;
+    let toastTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetGame() {
+      localStorage.removeItem(SAVE_KEY);
+      AudioSys.stopRingtone();
+      state = defaultState();
+      phoneScreen = 'lock';
+      phoneSub = null;
+      pinTarget = null;
+      pinBuffer = '';
+      nbTab = 'board';
+      unreadNb = 0;
+      selectedCardId = null;
+      linkMode = false;
+      linkSrcId = null;
+      liveCursorLogical = null;
+      editingLinkId = null;
+      reportBanner = null;
+      typingThread = null;
+      playingVoiceId = null;
+      document.getElementById('openingOverlay').classList.remove('hidden');
+      document.getElementById('incomingCallModal').classList.add('hidden');
+      document.getElementById('flashlightOverlay').classList.add('opacity-0');
+      renderAll();
+    }
+
+    /*************************************************************************
+     * 5. Rain Animation, Toast & Battery System
+     *************************************************************************/
+    (function initRain() {
+      const layer = document.getElementById('rainLayer');
+      for (let i = 0; i < 34; i++) {
+        const d = document.createElement('div');
+        d.className = 'rain-drop';
+        d.style.left = `${Math.random() * 100}%`;
+        d.style.height = `${28 + Math.random() * 55}px`;
+        d.style.animationDuration = `${0.7 + Math.random() * 0.9}s`;
+        d.style.animationDelay = `${Math.random() * 1.5}s`;
+        layer.appendChild(d);
+      }
+    })();
+
+    function showToast(title, text, emoji = '🔎') {
+      const box = document.getElementById('globalToast');
+      document.getElementById('toastEmoji').textContent = emoji;
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastText').textContent = text;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3000);
+    }
+
+    function pulseIsland(text) {
+      const island = document.getElementById('dynamicIsland');
+      const lbl = document.getElementById('islandLabel');
+      lbl.textContent = text;
+      lbl.classList.remove('hidden');
+      island.classList.add('expanded');
+      setTimeout(() => {
+        island.classList.remove('expanded');
+        lbl.classList.add('hidden');
+      }, 2400);
+    }
+
+    function flashRed() {
+      const f = document.getElementById('flashLayer');
+      f.classList.remove('hidden');
+      void f.offsetWidth;
+      setTimeout(() => f.classList.add('hidden'), 650);
+    }
+
+    function shakePhone() {
+      const el = document.getElementById('phoneHardware');
+      el.classList.remove('shake');
+      void el.offsetWidth;
+      el.classList.add('shake');
+    }
+
+    function updateBatteryUI(delta = 0) {
+      const pct = Math.max(0, Math.round(state.battery));
+      const txt = document.getElementById('batPercentText');
+      const fill = document.getElementById('batBarFill');
+      const hw = document.getElementById('phoneHardware');
+      txt.textContent = `${pct}%`;
+      fill.style.width = `${Math.max(4, pct)}%`;
+
+      txt.className = `text-[12.5px] font-bold ${pct <= 10 ? 'text-rose-400 blink-red' : pct <= 20 ? 'text-amber-300' : 'text-emerald-400'}`;
+      fill.className = `block h-full rounded-[1px] ${pct <= 10 ? 'bg-rose-500' : pct <= 20 ? 'bg-amber-400' : 'bg-emerald-400'}`;
+      hw.classList.toggle('low-bat-flicker', pct > 0 && pct <= 5);
+
+      const psBtn = document.getElementById('phonePowerSaveBtn');
+      psBtn.className = `px-2 py-1 rounded-lg text-[12px] font-bold border transition ${state.lowPowerMode ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'border-slate-600 text-slate-300 hover:bg-white/10'}`;
+      psBtn.textContent = state.lowPowerMode ? '省電中' : '省電';
+
+      if (delta < 0) {
+        const tip = document.getElementById('batDeltaTip');
+        tip.textContent = `${delta}%`;
+        tip.classList.remove('hidden');
+        setTimeout(() => tip.classList.add('hidden'), 1000);
+      }
+    }
+
+    function drainBattery(amount) {
+      if (state.status !== 'playing' || state.battery <= 0) return;
+      state.battery = Math.max(0, state.battery - amount);
+      saveState();
+      updateBatteryUI(-amount);
+
+      if (state.battery <= 20 && !state.events.warn20) {
+        state.events.warn20 = true;
+        saveState();
+        AudioSys.heartbeat();
+        showToast('電量警告 (20%)', '可點擊手機右下角「省電」減緩耗電！', '🪫');
+      }
+      if (state.battery <= 10 && !state.events.warn10) {
+        state.events.warn10 = true;
+        saveState();
+        AudioSys.heartbeat();
+        showToast('極低電量 (10%)', '即將關機！請立即前往右側「通報警方」', '🚨');
+      }
+      if (state.battery === 0) {
+        AudioSys.shutdown();
+        renderPhone();
+      }
+    }
+
+    let ambTicks = 0;
+    let flashTicks = 0;
+    setInterval(() => {
+      if (!state.started || state.status !== 'playing' || state.battery <= 0) return;
+      if (state.flashlight) {
+        flashTicks++;
+        if (flashTicks >= 12) { flashTicks = 0; drainBattery(1); }
+      }
+      if (phoneScreen !== 'lock') {
+        ambTicks++;
+        const limit = state.lowPowerMode ? 100 : 50;
+        if (ambTicks >= limit) { ambTicks = 0; drainBattery(1); }
+      }
+    }, 1000);
+
+    /*************************************************************************
+     * 6. Live Thriller Events
+     *************************************************************************/
+    function maybeTriggerEvent1() {
+      if (state.events.zhouPing || state.battery <= 0 || !state.unlockedPhone) return;
+      state.events.zhouPing = true;
+      saveState();
+      AudioSys.receive();
+      pulseIsland('周明德：你撿到手機了嗎？');
+      showToast('周明德（1402 醫師）', '你撿到手機了嗎？雨很大，我替她保管吧。', '💬');
+    }
+
+    function maybeTriggerEvent2() {
+      if (state.events.unknownCall || state.battery <= 0) return;
+      state.events.unknownCall = true;
+      saveState();
+      AudioSys.startRingtone();
+      document.getElementById('callTranscriptBox').classList.add('hidden');
+      document.getElementById('callActions').classList.remove('hidden');
+      document.getElementById('incomingCallModal').classList.remove('hidden');
+    }
+
+    document.getElementById('answerCallBtn').onclick = () => {
+      AudioSys.stopRingtone();
+      AudioSys.playVoice('v3');
+      document.getElementById('callTranscriptBox').classList.remove('hidden');
+      document.getElementById('callActions').classList.add('hidden');
+      addClue('c_voicemail_tower');
+      setTimeout(() => document.getElementById('incomingCallModal').classList.add('hidden'), 3600);
+    };
+    document.getElementById('declineCallBtn').onclick = () => {
+      AudioSys.stopRingtone();
+      document.getElementById('incomingCallModal').classList.add('hidden');
+      showToast('未接來電', '未知號碼的語音已轉入「通話紀錄」', '📞');
+    };
+
+    /*************************************************************************
+     * 7. Corkboard Logical Coordinate & Clue Placement Helpers
+     *************************************************************************/
+    function getViewportCenterLogical() {
+      const vp = document.getElementById('boardViewport');
+      if (!vp) return { x: 420, y: 260 };
+      const { zoom, panX, panY } = state.boardView;
+      return {
+        x: Math.max(40, Math.min(BOARD_W - CARD_W - 40, (vp.clientWidth / 2 - panX) / zoom - CARD_W / 2)),
+        y: Math.max(40, Math.min(BOARD_H - CARD_H - 40, (vp.clientHeight / 2 - panY) / zoom - CARD_H / 2))
+      };
+    }
+
+    function findFreeSpot() {
+      const idx = state.foundClues.length;
+      const col = idx % 4;
+      const row = Math.floor(idx / 4);
+      const base = {
+        x: 120 + col * 290,
+        y: 120 + row * 220
+      };
+      const rot = ((idx * 7) % 5 - 2) * 0.85;
+      return {
+        x: Math.max(30, Math.min(BOARD_W - CARD_W - 30, base.x)),
+        y: Math.max(30, Math.min(BOARD_H - CARD_H - 30, base.y)),
+        rot
+      };
+    }
+
+    function addClue(id) {
+      if (!CLUE_MAP[id] || state.foundClues.includes(id)) return false;
+      state.foundClues.push(id);
+      if (!state.cardPos[id]) {
+        state.cardPos[id] = findFreeSpot();
+      }
+      if (window.innerWidth < 640 && mobileView !== 'nb') unreadNb++;
+      saveState();
+      AudioSys.clue();
+      pulseIsland(`收錄：${CLUE_MAP[id].source}`);
+      showToast(`已釘上線索板・${CLUE_MAP[id].source}`, CLUE_MAP[id].title, CLUE_MAP[id].kind === 'core' ? '🔑' : '📌');
+      updateHeaderUI();
+      renderNotebook();
+      return true;
+    }
+
+    function updateHeaderUI() {
+      document.getElementById('headerHearts').textContent = '❤️'.repeat(state.hearts) + '🖤'.repeat(3 - state.hearts);
+      document.getElementById('soundToggleBtn').textContent = state.muted ? '🔇' : '🔊';
+      document.getElementById('mobNbBadge').textContent = unreadNb > 0 ? `${unreadNb}` : `${state.foundClues.length}`;
+      updateBatteryUI();
+    }
+
+    function applyResponsiveLayout() {
+      const wide = window.innerWidth >= 640;
+      document.getElementById('phoneCol').classList.toggle('hidden', !wide && mobileView !== 'phone');
+      document.getElementById('nbCol').classList.toggle('hidden', !wide && mobileView !== 'nb');
+      document.getElementById('mobTabPhone').classList.toggle('active', mobileView === 'phone');
+      document.getElementById('mobTabNb').classList.toggle('active', mobileView === 'nb');
+    }
+
+    function goPhone(screen, sub = null, skipDrain = false) {
+      if (state.battery <= 0) return renderPhone();
+      AudioSys.tap();
+      if (!skipDrain && screen !== 'home' && screen !== 'lock' && screen !== phoneScreen) {
+        drainBattery(1);
+        if (state.battery <= 0) return renderPhone();
+        state.appSwitchCount++;
+        if (state.appSwitchCount >= 2) setTimeout(maybeTriggerEvent1, 1400);
+      }
+      phoneScreen = screen;
+      phoneSub = sub;
+      pinBuffer = '';
+      renderPhone();
+    }
+
+    function renderAll() {
+      applyResponsiveLayout();
+      updateHeaderUI();
+      renderPhone();
+      renderNotebook();
+    }
+
+    /*************************************************************************
+     * 8. Left Pane: Phone Rendering & All 8 Apps
+     *************************************************************************/
+    const phoneEl = document.getElementById('phoneScreen');
+
+    function renderPhone() {
+      document.getElementById('flashlightOverlay').classList.toggle('opacity-0', !state.flashlight);
+
+      // Hard 0% shutdown lockout
+      if (state.battery <= 0) {
+        document.getElementById('phoneBottomBar').classList.add('hidden');
+        document.getElementById('phoneStatusBar').classList.add('opacity-20');
+        phoneEl.innerHTML = `
+          <div class="h-full bg-black flex flex-col items-center justify-center p-6 text-center gap-4">
+            <div class="w-16 h-8 border-2 border-rose-500 rounded-md p-1 blink-red flex items-center">
+              <div class="h-full w-2 bg-rose-500 rounded-sm"></div>
+            </div>
+            <div class="text-[20px] font-black text-rose-400">0% — 電量耗盡，已強制關機</div>
+            <p class="text-[14.5px] text-slate-400 leading-relaxed">無法再開啟任何 App。請使用右側線索板整理現有證據，並立即通報警方。</p>
+            <button id="deadReportBtn" class="w-full max-w-[260px] py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white text-[15.5px] font-black">前往通報警方</button>
+            <button id="deadResetBtn" class="text-[14px] text-slate-400 underline hover:text-white">重新開始本案</button>
+          </div>
+        `;
+        document.getElementById('deadReportBtn').onclick = () => {
+          nbTab = 'report';
+          if (window.innerWidth < 640) { mobileView = 'nb'; applyResponsiveLayout(); }
+          renderNotebook();
+        };
+        document.getElementById('deadResetBtn').onclick = () => document.getElementById('resetModal').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('phoneStatusBar').classList.remove('opacity-20');
+      document.getElementById('phoneBottomBar').classList.toggle('hidden', phoneScreen === 'lock');
+
+      switch (phoneScreen) {
+        case 'lock': renderLock(); break;
+        case 'home': renderHome(); break;
+        case 'messages': renderMessages(); break;
+        case 'photos': renderPhotos(); break;
+        case 'notes': renderNotes(); break;
+        case 'voice': renderVoice(); break;
+        case 'calls': renderCalls(); break;
+        case 'mail': renderMail(); break;
+        case 'calendar': renderCalendar(); break;
+        case 'police': renderPolicePhone(); break;
+        case 'pin': renderPin(); break;
+      }
+    }
+
+    function renderLock() {
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col justify-between px-5 py-6 bg-gradient-to-b from-[#071120] via-[#0a1628] to-[#050912]">
+          <div class="text-center mt-4">
+            <div class="text-[14px] font-bold text-slate-300">10月28日 星期三</div>
+            <div class="text-[64px] font-black leading-none text-white mt-1">02:17</div>
+            <div class="text-[13px] font-bold text-amber-300 mt-1.5">電量剩餘 ${state.battery}% · 颱風停電警戒</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-slate-900/90 border border-rose-500/50 shadow-xl space-y-1">
+            <div class="text-[13px] font-bold text-rose-300">● 系統鎖定備忘</div>
+            <p class="text-[14.5px] text-slate-100 leading-relaxed">「別相信群組裡說的每一句話……他還在 14 樓。」</p>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between px-4">
+              <button id="lockFlashBtn" class="w-12 h-12 rounded-full ${state.flashlight ? 'bg-amber-300 text-slate-950' : 'bg-slate-800/90 text-white border border-white/20'} flex items-center justify-center text-xl shadow-lg transition" title="手電筒">🔦</button>
+              <button id="lockPowerBtn" class="px-3.5 h-10 rounded-full text-[13px] font-bold border ${state.lowPowerMode ? 'bg-amber-500/30 border-amber-400 text-amber-200' : 'bg-slate-800/90 border-white/20 text-slate-200'}">省電模式</button>
+            </div>
+            <button id="unlockBtn" class="w-full py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white text-[16px] font-black shadow-lg">點擊解鎖手機</button>
+          </div>
+        </div>
+      `;
+      document.getElementById('lockFlashBtn').onclick = () => {
+        AudioSys.tap();
+        state.flashlight = !state.flashlight;
+        saveState();
+        renderLock();
+        document.getElementById('flashlightOverlay').classList.toggle('opacity-0', !state.flashlight);
+      };
+      document.getElementById('lockPowerBtn').onclick = () => {
+        AudioSys.tap();
+        state.lowPowerMode = !state.lowPowerMode;
+        saveState();
+        updateBatteryUI();
+        renderLock();
+      };
+      document.getElementById('unlockBtn').onclick = () => {
+        AudioSys.unlock();
+        state.unlockedPhone = true;
+        saveState();
+        goPhone('home', null, true);
+        setTimeout(maybeTriggerEvent1, 14000);
+      };
+    }
+
+    function renderHome() {
+      const apps = [
+        { k: 'messages', n: '訊息', b: Object.values(state.chats).filter(c => c.unread).length || '' },
+        { k: 'photos', n: '相簿', b: state.unlockedSecretPhoto ? '' : '🔒' },
+        { k: 'notes', n: '備忘錄', b: state.unlockedNote3 ? '' : '🔒' },
+        { k: 'voice', n: '語音備忘錄', b: state.unlockedVoice3 ? '' : '🔒' },
+        { k: 'calls', n: '通話紀錄', b: state.foundClues.includes('c_voicemail_tower') ? '' : '1' },
+        { k: 'mail', n: '郵件', b: state.foundClues.includes('c_email_draft') ? '' : '1' },
+        { k: 'calendar', n: '行事曆', b: '' },
+        { k: 'police', n: '通報警方', b: '110' }
+      ];
+      phoneEl.innerHTML = `
+        <div class="h-full scroll-y p-4 flex flex-col gap-4 fade-up">
+          <div class="rounded-2xl p-3 bg-rose-950/35 border border-rose-500/45 text-[14px] text-rose-100 leading-snug">
+            <strong class="text-rose-300">置頂：</strong>「如果手機不在我手上，代表我沒逃出來。」
+          </div>
+          <div class="grid grid-cols-4 gap-x-2 gap-y-5">
+            ${apps.map(a => `
+              <button data-app="${a.k}" class="flex flex-col items-center gap-1.5 active:scale-95 transition">
+                <div class="relative w-[54px] h-[54px] rounded-[15px] shadow-lg ring-1 ring-white/15">
+                  ${renderIcon(a.k)}
+                  ${a.b ? `<span class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full ${a.b==='🔒'?'bg-slate-800 border border-slate-400':'bg-rose-600'} text-white text-[11px] font-black flex items-center justify-center">${a.b}</span>` : ''}
+                </div>
+                <span class="text-[12.5px] font-bold text-slate-100 text-center leading-tight">${a.n}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div class="mt-auto rounded-xl p-3 bg-sky-950/35 border border-cyan-400/25 text-[13px] text-cyan-200 leading-snug">
+            💡 右側線索板支援<strong>滾輪縮放、空白處拖曳平移、符合畫面</strong>與自由拉紅線！
+          </div>
+        </div>
+      `;
+      phoneEl.querySelectorAll('[data-app]').forEach(b => b.onclick = () => goPhone(b.dataset.app));
+    }
+
+    /* --- APP 1: MESSAGES (All 5 contacts unlocked with branching replies) --- */
+    function getThreadOptions(tid) {
+      const has = id => state.foundClues.includes(id);
+      if (tid === 'group') {
+        return [
+          { label: '有人在 01:15 聽到聲響嗎？', reply: [{ name: '陳國偉', m: '真的只是例行跳電啦，我 01:15 還在樓下睡覺。' }, { name: '周明德', m: '語涵前幾天情緒很不穩，別再問了。' }], clue: 'm_janitor_power' },
+          { label: '電梯真的只是跳電？', reply: [{ name: '周明德', m: '管委會公告寫得很清楚，請大家別散播謠言。' }], clue: 'm_bf_suicide' },
+          { label: '語涵根本沒有說要南下！', reply: [{ name: '江欣怡', m: '你、你是誰？為什麼拿著她的手機？' }], clue: null }
+        ];
+      }
+      if (tid === 'zhou') {
+        const opts = [
+          { label: '請問 01:15 您在房間裡嗎？', reply: [{ name: '周明德', m: '我當然在 1402 睡覺，建議你把手機交給我，我明早轉交家屬。' }], clue: 'm_bf_suicide' },
+          { label: '我已經看到她發的暗號了', reply: [{ name: '周明德', m: '……你在說什麼暗號？別拿她的精神狀況開玩笑。' }], clue: null }
+        ];
+        if (has('c_photo_1404') || has('c_janitor_card') || has('c_audio_closet')) {
+          opts.push({
+            expose: true,
+            label: '[出示證據] 1404 暗門／M-03 斷電／01:28 錄音',
+            reply: [{ name: '周明德', m: '我看到『尋找我的裝置』的藍點就在一樓轉角了喔。外面雨很大，你要不要上來擦乾？' }],
+            clue: 'c_zhou_slip'
+          });
+        }
+        return opts;
+      }
+      if (tid === 'ex') {
+        const opts = [
+          { label: '你今晚有來晴嵐寓所嗎？', reply: [{ name: '許哲豪', m: '沒有！我整晚在公司加班，少在那邊亂栽贓！' }], clue: 'm_ex_lie' },
+          { label: '別激動，我們只想找回語涵', reply: [{ name: '許哲豪', m: '……是江欣怡吧？她最近為了錢跟語涵吵很兇！' }], clue: null }
+        ];
+        if (has('c_living_bag') || has('c_desk_note')) {
+          opts.push({
+            expose: true,
+            label: '[出示證據] 客廳現場照片與便條',
+            reply: [{ name: '許哲豪', m: '好啦我認了！我 01:05 送薑茶去沒人開門，01:12 聽到拖行聲和消毒水味，看見一個黑帽白袖男閃進暗門！' }],
+            clue: 'c_ex_alibi'
+          });
+        }
+        return opts;
+      }
+      if (tid === 'bestie') {
+        const opts = [
+          { label: '語涵真的有說要南下嗎？', reply: [{ name: '江欣怡', m: '她欠房租跟一些小錢…我也不知道，搞不好真是總幹事亂講。' }], clue: null },
+          { label: '我知道妳們有秘密約定', reply: [{ name: '江欣怡', m: '你別亂猜…我晚上都在信義 KTV，有發票為證。' }], clue: null }
+        ];
+        if (has('c_hush_money')) {
+          opts.push({
+            expose: true,
+            label: '[出示證據] 30 萬封口信',
+            reply: [{ name: '江欣怡', m: '我認錯！我收了建商 30 萬叫她別鬧大 1404 的事…但 01:28 她打給我喘著氣說：「拿萬用卡開門的是 1402 醫生！」' }],
+            clue: 'c_bestie_call'
+          });
+        }
+        return opts;
+      }
+      if (tid === 'janitor') {
+        const opts = [
+          { label: '陳大哥，半夜真的只有跳電嗎？', reply: [{ name: '陳國偉', m: '就…例行維修啊！周醫師人很好，還說會幫我跟管委會講好話。' }], clue: 'm_janitor_power' },
+          { label: '隱瞞實情可是要負刑責的', reply: [{ name: '陳國偉', m: '我只是領薪水的，你別逼我…' }], clue: null }
+        ];
+        if (has('c_janitor_card') || has('c_m03_box')) {
+          opts.push({
+            expose: true,
+            label: '[出示證據] M-03 遠端斷電紀錄',
+            reply: [{ name: '陳國偉', m: '對不起！周明德威脅我退休金叫我別說！01:14 是他用 M-03 副主委卡斷電，逃生梯還掉了仁安診所藍色證件帶！' }],
+            clue: 'c_janitor_truth'
+          });
+        }
+        return opts;
+      }
+      return [];
+    }
+
+    function renderMessages() {
+      if (phoneSub) return renderChat(phoneSub);
+      const list = [
+        { id: 'group', name: '晴嵐寓所 14F 鄰里群' },
+        { id: 'zhou', name: '周明德（1402 醫師）' },
+        { id: 'ex', name: '許哲豪（前男友）' },
+        { id: 'bestie', name: '江欣怡（閨蜜房仲）' },
+        { id: 'janitor', name: '陳國偉（總幹事）' }
+      ];
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-3 border-b border-white/10 shrink-0"><h2 class="text-[19px] font-black text-slate-100">訊息</h2></div>
+          <div class="flex-1 scroll-y p-3 space-y-2.5">
+            ${list.map(t => {
+              const ch = state.chats[t.id];
+              const last = ch.history[ch.history.length - 1];
+              return `
+                <button data-tid="${t.id}" class="w-full text-left glass rounded-2xl p-3 flex items-center gap-3 active:scale-[0.98] transition">
+                  <div class="relative w-10 h-10 rounded-full bg-slate-800 border border-slate-600 flex items-center justify-center text-[15px] font-black text-cyan-300 shrink-0">
+                    ${t.name.slice(0,1)}
+                    ${ch.unread ? `<span class="w-3 h-3 rounded-full bg-rose-500 border-2 border-slate-900 absolute -top-0.5 -right-0.5"></span>` : ''}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[15px] font-bold text-slate-100 truncate">${t.name}</span>
+                      <span class="text-[11.5px] text-slate-400 shrink-0">${last ? last.t : ''}</span>
+                    </div>
+                    <div class="text-[14px] text-slate-300 truncate mt-0.5">${last ? last.m : ''}</div>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      phoneEl.querySelectorAll('[data-tid]').forEach(b => b.onclick = () => {
+        state.chats[b.dataset.tid].unread = false;
+        saveState();
+        goPhone('messages', b.dataset.tid, true);
+      });
+    }
+
+    function renderChat(tid) {
+      const names = { group: '14F 鄰里群', zhou: '周明德', ex: '許哲豪', bestie: '江欣怡', janitor: '陳國偉' };
+      const ch = state.chats[tid];
+      const opts = getThreadOptions(tid);
+
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-2.5 border-b border-white/10 shrink-0 flex items-center justify-between">
+            <h2 class="text-[16.5px] font-black text-slate-100">${names[tid]}</h2>
+            <span class="text-[12px] text-slate-400">傳訊 -2% 電量</span>
+          </div>
+          <div id="chatScroll" class="flex-1 scroll-y p-3 space-y-2.5">
+            ${ch.history.map(msg => `
+              <div class="flex flex-col ${msg.s === 'me' ? 'items-end' : 'items-start'}">
+                <span class="text-[11.5px] text-slate-400 mb-0.5 px-1">${msg.s === 'me' ? '你 · 已讀' : msg.name} ${msg.t}</span>
+                <div class="max-w-[88%] rounded-2xl px-3.5 py-2 text-[15px] leading-relaxed ${msg.s === 'me' ? 'bg-sky-600 text-white rounded-br-sm' : 'glass text-slate-100 rounded-bl-sm'}">${msg.m}</div>
+              </div>
+            `).join('')}
+            ${typingThread === tid ? `<div class="text-[13.5px] text-cyan-300 italic px-2 animate-pulse">對方正在輸入…</div>` : ''}
+          </div>
+          <div class="p-2.5 bg-slate-950/92 border-t border-white/10 space-y-1.5 shrink-0 max-h-[172px] overflow-y-auto">
+            ${opts.map((o, i) => `
+              <button data-oi="${i}" ${typingThread ? 'disabled' : ''} class="w-full text-left px-3 py-2 rounded-xl text-[14px] font-bold border transition ${o.expose ? 'bg-rose-950/60 border-rose-500 text-rose-200 hover:bg-rose-900/70' : 'bg-slate-800/90 border-slate-600 text-slate-100 hover:bg-slate-700'}">
+                ${o.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      const sc = document.getElementById('chatScroll');
+      if (sc) sc.scrollTop = sc.scrollHeight;
+
+      phoneEl.querySelectorAll('[data-oi]').forEach(btn => btn.onclick = () => {
+        if (typingThread || state.battery <= 0) return;
+        const opt = opts[Number(btn.dataset.oi)];
+        AudioSys.send();
+        drainBattery(2);
+        if (state.battery <= 0) return renderPhone();
+
+        ch.history.push({ s: 'me', name: '你', t: '02:21', m: opt.label });
+        typingThread = tid;
+        saveState();
+        renderChat(tid);
+
+        const delay = opt.expose && tid === 'zhou' ? 1900 : 950;
+        setTimeout(() => {
+          typingThread = null;
+          opt.reply.forEach(r => ch.history.push({ s: 'them', name: r.name, t: '02:22', m: r.m }));
+          saveState();
+          AudioSys.receive();
+
+          if (opt.expose && tid === 'zhou' && !state.events.zhouThreat) {
+            state.events.zhouThreat = true;
+            saveState();
+            AudioSys.heartbeat();
+            flashRed();
+            shakePhone();
+          }
+          if (opt.clue) addClue(opt.clue);
+          if (phoneScreen === 'messages' && phoneSub === tid) renderChat(tid);
+        }, delay);
+      });
+    }
+
+    /* --- APP 2: PHOTOS (4 Detailed SVG Forensic Scenes + Strict 380ms Long-Press Drag) --- */
+    const LONG_PRESS_MS = 380;
+    const PHOTOS = {
+      p1: { title: '〈14F 走廊與 1404 暗門〉', locked: true, scale: 1.45, w: 400, h: 300, hs: [{ id: 'c_photo_1404', x: 46, y: 38, w: 30, h: 30 }] },
+      p2: { title: '〈1401 客廳凌晨現場〉', scale: 1.45, w: 400, h: 300, hs: [{ id: 'c_living_bag', x: 54, y: 60, w: 28, h: 28 }] },
+      p3: { title: '〈陽台總電箱與 M-03 模組〉', scale: 1.4, w: 400, h: 300, hs: [{ id: 'c_m03_box', x: 26, y: 32, w: 46, h: 36 }] },
+      p4: { title: '〈書桌便條與手機殼裂痕〉', scale: 1.4, w: 400, h: 300, hs: [{ id: 'c_desk_note', x: 24, y: 34, w: 48, h: 34 }] }
+    };
+
+    function photoSvg(id) {
+      if (id === 'p1') return `
+        <svg viewBox="0 0 400 300" class="w-full h-full block pointer-events-none select-none">
+          <rect width="400" height="300" fill="#0b1020"/>
+          <rect x="75" y="45" width="125" height="215" fill="#1e293b" stroke="#475569" stroke-width="3"/>
+          <text x="137" y="96" text-anchor="middle" fill="#94a3b8" font-size="22" font-weight="900">1404</text>
+          <rect x="200" y="135" width="110" height="72" rx="5" fill="#334155" stroke="#fbbf24" stroke-width="2"/>
+          <text x="255" y="176" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="900">仁安封存箱</text>
+          <circle cx="212" cy="144" r="18" fill="#e2e8f0" stroke="#ffffff" stroke-width="2.5"/>
+          <text x="212" y="148" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="900">銀錶</text>
+          <text x="200" y="282" text-anchor="middle" fill="#fcd34d" font-size="12.5" font-weight="700">通往 1402 暗門：右腕配戴圓形銀錶</text>
+        </svg>`;
+      if (id === 'p2') return `
+        <svg viewBox="0 0 400 300" class="w-full h-full block pointer-events-none select-none">
+          <rect width="400" height="300" fill="#070e1c"/>
+          <rect x="0" y="190" width="400" height="110" fill="#131926"/>
+          <rect x="20" y="0" width="120" height="300" fill="#050912"/>
+          <rect x="140" y="0" width="22" height="300" fill="#1e293b"/>
+          <g transform="translate(232,190)">
+            <rect width="74" height="58" rx="6" fill="#e2e8f0" stroke="#67e8f9" stroke-width="2"/>
+            <rect y="12" width="74" height="12" fill="#0284c7"/>
+            <text x="37" y="42" text-anchor="middle" font-size="11" fill="#0f172a" font-weight="900">仁安診所</text>
+          </g>
+          <path d="M210 250 Q235 232 258 256 Q230 272 205 262 Z" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.5"/>
+          <text x="200" y="286" text-anchor="middle" fill="#a5f3fc" font-size="12" font-weight="700">客廳門縫：紙袋與藍色鞋套碎屑</text>
+        </svg>`;
+      if (id === 'p3') return `
+        <svg viewBox="0 0 400 300" class="w-full h-full block pointer-events-none select-none">
+          <rect width="400" height="300" fill="#0a1622"/>
+          <rect x="92" y="42" width="216" height="206" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="4"/>
+          <rect x="116" y="74" width="168" height="106" rx="6" fill="#0f172a" stroke="#fb7185" stroke-width="2.5"/>
+          <circle cx="144" cy="112" r="8" fill="#fb7185"/>
+          <text x="208" y="118" text-anchor="middle" fill="#fecdd3" font-size="16" font-weight="900">M-03 斷電</text>
+          <text x="200" y="154" text-anchor="middle" fill="#67e8f9" font-size="13" font-weight="700">01:14 遠端手動切斷</text>
+          <text x="200" y="278" text-anchor="middle" fill="#fda4af" font-size="12" font-weight="700">副主委權限模組紀錄</text>
+        </svg>`;
+      return `
+        <svg viewBox="0 0 400 300" class="w-full h-full block pointer-events-none select-none">
+          <rect width="400" height="300" fill="#1a1618"/>
+          <g transform="translate(88,88) rotate(-5)">
+            <rect width="224" height="118" rx="10" fill="#fef3c7" stroke="#fbbf24" stroke-width="3"/>
+            <text x="112" y="44" text-anchor="middle" fill="#78350f" font-size="16" font-weight="900">手機摔裂・別開門</text>
+            <text x="112" y="78" text-anchor="middle" fill="#9f1239" font-size="14" font-weight="900">若我突然消失，查 1402</text>
+          </g>
+        </svg>`;
+    }
+
+    function renderPhotos() {
+      if (phoneSub) {
+        phoneEl.innerHTML = `
+          <div class="h-full flex flex-col fade-up">
+            <div class="px-3.5 py-2 border-b border-white/10 flex items-center justify-between gap-2 shrink-0">
+              <h2 class="text-[14px] font-bold text-slate-100 truncate">${PHOTOS[phoneSub].title}</h2>
+              <button id="openFullImg" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[12.5px] font-bold shrink-0">全畫面</button>
+            </div>
+            <div id="panMount" class="flex-1 min-h-0 flex flex-col"></div>
+          </div>
+        `;
+        mountPanViewer(document.getElementById('panMount'), phoneSub);
+        document.getElementById('openFullImg').onclick = () => {
+          document.getElementById('lightboxTitle').textContent = PHOTOS[phoneSub].title;
+          document.getElementById('lightboxModal').classList.remove('hidden');
+          mountPanViewer(document.getElementById('lightboxMount'), phoneSub);
+        };
+        return;
+      }
+
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-3 border-b border-white/10 shrink-0"><h2 class="text-[19px] font-black text-slate-100">相簿</h2></div>
+          <div class="flex-1 scroll-y p-3 grid grid-cols-2 gap-2.5">
+            ${Object.entries(PHOTOS).map(([id, p]) => {
+              const locked = p.locked && !state.unlockedSecretPhoto;
+              return `
+                <button data-pid="${id}" class="glass rounded-2xl p-2 text-left active:scale-95 transition">
+                  <div class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center mb-1.5">
+                    ${locked ? `<div class="text-center"><div class="text-2xl">🔒</div><div class="text-[11.5px] text-amber-300 font-bold">私密相簿</div></div>` : photoSvg(id)}
+                  </div>
+                  <div class="text-[12.5px] font-bold text-slate-100 leading-tight">${p.title}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+      phoneEl.querySelectorAll('[data-pid]').forEach(b => b.onclick = () => {
+        if (b.dataset.pid === 'p1' && !state.unlockedSecretPhoto) {
+          pinTarget = 'p1';
+          goPhone('pin', null, true);
+        } else {
+          goPhone('photos', b.dataset.pid, true);
+        }
+      });
+    }
+
+    document.getElementById('closeLightboxBtn').onclick = () => document.getElementById('lightboxModal').classList.add('hidden');
+
+    function mountPanViewer(container, photoId) {
+      const p = PHOTOS[photoId];
+      let scale = p.scale, tx = 0, ty = 0;
+      let down = false, unlocked = false, timer = null, raf = null, hStart = 0;
+      let sx = 0, sy = 0, btx = 0, bty = 0, suppress = false, tipT = null;
+
+      container.innerHTML = `
+        <div class="px-2 py-1 bg-slate-900 border-b border-slate-700/80 text-center text-[12px] font-bold text-cyan-200 shrink-0">
+          長按圖片 0.4 秒解鎖拖移 · 輕點蒐證
+        </div>
+        <div class="pan-viewport" data-role="vp">
+          <div data-role="badge" class="hidden absolute top-2 left-1/2 -translate-x-1/2 z-30 px-3 py-1 rounded-full bg-sky-600/95 border border-cyan-200 text-white text-[12px] font-black shadow whitespace-nowrap pointer-events-none">已進入拖移模式 · 放開即鎖定</div>
+          <div data-role="warn" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1.5 rounded-xl bg-slate-900/95 border border-amber-400 text-amber-200 text-[12.5px] font-bold shadow-xl whitespace-nowrap pointer-events-none">長按圖片約 0.4 秒後才能拖移</div>
+          <div data-role="ringWrap" class="hold-ring-wrap hidden">
+            <svg viewBox="0 0 64 64" class="w-full h-full -rotate-90">
+              <circle cx="32" cy="32" r="25" fill="rgba(2,6,23,0.45)" stroke="rgba(148,163,184,0.4)" stroke-width="5"/>
+              <circle data-role="ring" cx="32" cy="32" r="25" fill="none" stroke="#67e8f9" stroke-width="5" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/>
+            </svg>
+          </div>
+          <div class="pan-canvas" data-role="cv" style="width:${p.w}px;height:${p.h}px;">
+            ${photoSvg(photoId)}
+            ${p.hs.map(h => `<button data-hs="${h.id}" class="hotspot-btn ${state.foundClues.includes(h.id) ? 'found' : ''}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%;"></button>`).join('')}
+          </div>
+        </div>
+        <div class="px-2 py-2 bg-slate-900 border-t border-slate-700 flex items-center justify-center gap-2 shrink-0">
+          <button data-a="out" class="w-9 h-8 rounded-lg bg-slate-800 text-white text-[17px] font-black">−</button>
+          <span data-role="pct" class="min-w-[50px] text-center text-[13px] font-bold text-cyan-300">${Math.round(scale*100)}%</span>
+          <button data-a="in" class="w-9 h-8 rounded-lg bg-slate-800 text-white text-[17px] font-black">＋</button>
+          <button data-a="rst" class="h-8 px-3 rounded-lg bg-slate-700 text-slate-100 text-[12.5px] font-bold">重置</button>
+        </div>
+      `;
+
+      const vp = container.querySelector('[data-role="vp"]');
+      const cv = container.querySelector('[data-role="cv"]');
+      const pct = container.querySelector('[data-role="pct"]');
+      const badge = container.querySelector('[data-role="badge"]');
+      const warn = container.querySelector('[data-role="warn"]');
+      const rWrap = container.querySelector('[data-role="ringWrap"]');
+      const ring = container.querySelector('[data-role="ring"]');
+
+      const apply = () => {
+        const mx = Math.max(80, (p.w * scale - (vp.clientWidth || 300) * 0.4) / 2);
+        const my = Math.max(80, (p.h * scale - (vp.clientHeight || 260) * 0.4) / 2);
+        tx = Math.max(-mx, Math.min(mx, tx));
+        ty = Math.max(-my, Math.min(my, ty));
+        cv.style.transform = `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${scale})`;
+        pct.textContent = `${Math.round(scale * 100)}%`;
+      };
+
+      const cancelHold = () => {
+        clearTimeout(timer); timer = null;
+        if (raf) cancelAnimationFrame(raf);
+        rWrap.classList.add('hidden');
+        ring.style.strokeDashoffset = '157';
+      };
+
+      const anim = () => {
+        if (!down || unlocked) return;
+        const prog = Math.min(1, (performance.now() - hStart) / LONG_PRESS_MS);
+        ring.style.strokeDashoffset = `${157 * (1 - prog)}`;
+        if (prog < 1) raf = requestAnimationFrame(anim);
+      };
+
+      vp.addEventListener('pointerdown', e => {
+        down = true; unlocked = false; suppress = false;
+        sx = e.clientX; sy = e.clientY; btx = tx; bty = ty;
+        const vr = vp.getBoundingClientRect();
+        rWrap.style.left = `${e.clientX - vr.left}px`;
+        rWrap.style.top = `${e.clientY - vr.top}px`;
+        rWrap.classList.remove('hidden');
+        hStart = performance.now();
+        raf = requestAnimationFrame(anim);
+        timer = setTimeout(() => {
+          if (!down) return;
+          unlocked = true; suppress = true;
+          cancelHold();
+          vp.classList.add('pan-unlocked');
+          badge.classList.remove('hidden');
+          if (navigator.vibrate) navigator.vibrate(25);
+          AudioSys.holdReady();
+        }, LONG_PRESS_MS);
+      });
+
+      const onMove = e => {
+        if (!down) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (!unlocked) {
+          if (Math.hypot(dx, dy) > 10) {
+            cancelHold(); down = false;
+            warn.classList.remove('hidden');
+            clearTimeout(tipT);
+            tipT = setTimeout(() => warn.classList.add('hidden'), 1700);
+          }
+          return;
+        }
+        tx = btx + dx; ty = bty + dy;
+        apply();
+      };
+      const onUp = () => {
+        if (!down && !unlocked) return;
+        down = false; unlocked = false; cancelHold();
+        vp.classList.remove('pan-unlocked');
+        badge.classList.add('hidden');
+      };
+      window.addEventListener('pointermove', onMove);
+      window.addEventListener('pointerup', onUp);
+
+      vp.addEventListener('wheel', e => {
+        e.preventDefault();
+        scale = Math.max(0.9, Math.min(3.2, scale + (e.deltaY < 0 ? 0.2 : -0.2)));
+        apply();
+      }, { passive: false });
+
+      container.querySelector('[data-a="in"]').onclick = () => { scale = Math.min(3.2, +(scale + 0.25).toFixed(2)); apply(); };
+      container.querySelector('[data-a="out"]').onclick = () => { scale = Math.max(0.9, +(scale - 0.25).toFixed(2)); apply(); };
+      container.querySelector('[data-a="rst"]').onclick = () => { scale = p.scale; tx = 0; ty = 0; apply(); };
+
+      cv.querySelectorAll('[data-hs]').forEach(btn => {
+        btn.addEventListener('pointerup', e => {
+          if (suppress || unlocked || Math.hypot(e.clientX - sx, e.clientY - sy) > 10) return;
+          e.stopPropagation();
+          btn.classList.add('found');
+          const r = document.createElement('span');
+          r.className = 'scan-ring';
+          r.style.left = '50%'; r.style.top = '50%';
+          btn.appendChild(r);
+          setTimeout(() => r.remove(), 700);
+          addClue(btn.dataset.hs);
+        });
+      });
+
+      apply();
+    }
+
+    /* --- APP 3: NOTES --- */
+    function renderNotes() {
+      if (phoneSub === 'n1') addClue('c_fake_bye');
+      if (phoneSub) {
+        const map = {
+          n1: { t: '《別回 14 樓！》', b: '我傳訊息<strong>從不用句號結尾</strong>，如果群組看到「我累了。」絕對不是我！9月那場瓦斯意外根本是假的！' },
+          n2: { t: '《門禁與房仲雜記》', b: '許哲豪以前知道磁扣盒位置；江欣怡最近一直問我 1404 能不能低調賣掉。' },
+          n3: { t: '《加密筆記：防身暗號》', b: '我最怕的不是前男友，是<strong>帶消毒水味道的 1402 醫生</strong>。' }
+        }[phoneSub];
+        phoneEl.innerHTML = `<div class="h-full flex flex-col fade-up"><div class="px-4 py-3 border-b border-white/10"><h2 class="text-[16.5px] font-black text-slate-100">${map.t}</h2></div><div class="p-4 text-[15px] text-slate-100 leading-relaxed">${map.b}</div></div>`;
+        return;
+      }
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-3 border-b border-white/10"><h2 class="text-[19px] font-black text-slate-100">備忘錄</h2></div>
+          <div class="flex-1 scroll-y p-3 space-y-2.5">
+            <button data-n="n1" class="w-full text-left glass rounded-2xl p-3.5"><div class="text-[15px] font-bold text-rose-300">《別回 14 樓！》</div><div class="text-[13px] text-slate-400 mt-0.5">點擊閱讀（含重要習慣）</div></button>
+            <button data-n="n2" class="w-full text-left glass rounded-2xl p-3.5"><div class="text-[15px] font-bold text-slate-100">《門禁與房仲雜記》</div><div class="text-[13px] text-slate-400 mt-0.5">雜記</div></button>
+            <button data-n="n3" class="w-full text-left glass rounded-2xl p-3.5 border ${state.unlockedNote3?'border-emerald-500/50':'border-amber-500/55'}"><div class="text-[15px] font-bold text-slate-100">${state.unlockedNote3?'🔓':'🔒'} 《加密筆記：防身暗號》</div><div class="text-[13px] text-slate-400 mt-0.5">密碼提示：行事曆 10/28</div></button>
+          </div>
+        </div>
+      `;
+      phoneEl.querySelectorAll('[data-n]').forEach(b => b.onclick = () => {
+        if (b.dataset.n === 'n3' && !state.unlockedNote3) { pinTarget = 'n3'; goPhone('pin', null, true); }
+        else goPhone('notes', b.dataset.n, true);
+      });
+    }
+
+    /* --- APP 4: VOICE MEMOS --- */
+    function renderVoice() {
+      const items = [
+        { id: 'v1', t: '00:48 和哲豪爭執', d: '00:34', text: '「你冷靜一點！」…（接著傳來摔門離去的腳步聲）' },
+        { id: 'v2', t: '01:11 欣怡的焦慮語音', d: '00:22', text: '「語涵，建商給的期限快到了，求妳先別發…」' },
+        { id: 'v3', t: '01:28 躲在衣櫃裡', d: '00:19', locked: !state.unlockedVoice3, text: '男聲：「溫水裡只是加了點助眠藥…」伴隨 M-03 刷卡嗶聲與消毒水噴霧聲！' }
+      ];
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-3 border-b border-white/10"><h2 class="text-[19px] font-black text-slate-100">語音備忘錄</h2></div>
+          <div class="flex-1 scroll-y p-3 space-y-3">
+            ${items.map(it => `
+              <div class="glass rounded-2xl p-3.5 ${it.id==='v3'?'border border-rose-500/55':''}">
+                <div class="flex justify-between text-[14.5px] font-bold text-slate-100 mb-2"><span>${it.locked?'🔒 ':''}${it.t}</span><span class="text-slate-400 text-[12.5px]">${it.d}</span></div>
+                ${it.locked ? `<button id="unlockV3" class="w-full py-2 rounded-xl bg-rose-600 text-white text-[13.5px] font-bold">輸入密碼解鎖（提示：0217）</button>` : `
+                  <div class="flex items-center gap-2 mb-2">
+                    <button data-pv="${it.id}" class="w-9 h-9 rounded-full bg-rose-600 text-white font-bold flex items-center justify-center shrink-0">▶</button>
+                    <div class="flex-1 h-7 flex items-center gap-1">${Array.from({length:12},(_,i)=>`<span class="wave-bar flex-1 bg-rose-400 rounded-full ${playingVoiceId===it.id?'playing':''}" style="height:${24+(i*19)%65}%;animation-delay:${i*0.05}s"></span>`).join('')}</div>
+                  </div>
+                  <p class="text-[13.5px] text-slate-200 bg-slate-950/70 p-2.5 rounded-xl leading-relaxed">${it.text}</p>
+                `}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+      const u = document.getElementById('unlockV3');
+      if (u) u.onclick = () => { pinTarget = 'v3'; goPhone('pin', null, true); };
+      phoneEl.querySelectorAll('[data-pv]').forEach(b => b.onclick = () => {
+        drainBattery(2);
+        if (state.battery <= 0) return renderPhone();
+        playingVoiceId = b.dataset.pv;
+        AudioSys.playVoice(playingVoiceId);
+        if (playingVoiceId === 'v3') addClue('c_audio_closet');
+        renderVoice();
+        setTimeout(() => { playingVoiceId = null; if (phoneScreen === 'voice') renderVoice(); }, 1300);
+      });
+    }
+
+    /* --- APP 5: CALL LOG --- */
+    function renderCalls() {
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-3 border-b border-white/10"><h2 class="text-[19px] font-black text-slate-100">通話紀錄</h2></div>
+          <div class="flex-1 scroll-y p-3 space-y-2.5">
+            <button id="vmTower" class="w-full text-left glass rounded-2xl p-3.5 border border-amber-400/55">
+              <div class="flex justify-between text-[14.5px] font-bold text-amber-300"><span>02:11 未知號碼語音</span><span>播放 -2%</span></div>
+              <p class="text-[13.5px] text-slate-200 mt-1">「我在頂樓水塔後面……錄音密碼 0217……」</p>
+            </button>
+            <div class="glass rounded-2xl p-3.5"><div class="text-[14px] font-bold text-slate-200">01:05 許哲豪（未接）</div><div class="text-[12.5px] text-slate-400 mt-0.5">響了 12 秒</div></div>
+            <div class="glass rounded-2xl p-3.5"><div class="text-[14px] font-bold text-slate-200">00:38 周明德（通話 42 秒）</div><div class="text-[12.5px] text-slate-400 mt-0.5">對方主動來電詢問是否需要助眠藥</div></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('vmTower').onclick = () => { drainBattery(2); if (state.battery<=0) return renderPhone(); AudioSys.playVoice('v3'); addClue('c_voicemail_tower'); };
+    }
+
+    /* --- APP 6: MAIL --- */
+    function renderMail() {
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-3 border-b border-white/10"><h2 class="text-[19px] font-black text-slate-100">郵件</h2></div>
+          <div class="flex-1 scroll-y p-3 space-y-2.5">
+            <button data-ml="c_janitor_card" class="w-full text-left glass rounded-2xl p-3.5 border border-cyan-400/45"><div class="text-[14px] font-bold text-cyan-300">機電通報：01:14 M-03 遠端斷電</div><div class="text-[13px] text-slate-300 mt-0.5">由 M-03 副主委卡手動切斷電源…</div></button>
+            <button data-ml="c_hush_money" class="w-full text-left glass rounded-2xl p-3.5 border border-amber-400/45"><div class="text-[14px] font-bold text-amber-300">江欣怡：求妳別發給記者</div><div class="text-[13px] text-slate-300 mt-0.5">承認收了建商 30 萬封口費…</div></button>
+            <button data-ml="c_email_draft" class="w-full text-left glass rounded-2xl p-3.5 border border-rose-500/50"><div class="text-[14px] font-bold text-rose-300">草稿：刑事局匿名檢舉信</div><div class="text-[13px] text-slate-300 mt-0.5">舉報 1402 周明德偽造 1404 瓦斯意外…</div></button>
+          </div>
+        </div>
+      `;
+      phoneEl.querySelectorAll('[data-ml]').forEach(b => b.onclick = () => addClue(b.dataset.ml));
+    }
+
+    /* --- APP 7: CALENDAR (Interactive 2-Month Sep / Oct) --- */
+    function renderCalendar() {
+      const items = calMonth === 'sep'
+        ? [
+            { d: '9月4日', c: 'rose', t: '1404 瓦斯意外發生日（私密相簿密碼：<strong>0904</strong>）' },
+            { d: '9月19日', c: 'sky', t: '周醫師主動贈送助眠溫水，隔天頭痛一整天' }
+          ]
+        : [
+            { d: '10月27日', c: 'sky', t: '副主委重設 M-03 遠端斷電權限' },
+            { d: '10月28日', c: 'amber', t: '明早 09:00 交證據給記者（加密筆記密碼：<strong>1028</strong>）' }
+          ];
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col fade-up">
+          <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between">
+            <h2 class="text-[19px] font-black text-slate-100">行事曆</h2>
+            <div class="flex gap-1">
+              <button id="calSep" class="px-2.5 py-1 rounded-lg text-[12.5px] font-bold ${calMonth==='sep'?'bg-sky-600 text-white':'bg-slate-800 text-slate-300'}">9月</button>
+              <button id="calOct" class="px-2.5 py-1 rounded-lg text-[12.5px] font-bold ${calMonth==='oct'?'bg-sky-600 text-white':'bg-slate-800 text-slate-300'}">10月</button>
+            </div>
+          </div>
+          <div class="flex-1 scroll-y p-3 space-y-3">
+            ${items.map(it => `<div class="glass rounded-2xl p-3.5 border-l-4 border-${it.c}-400"><div class="text-[15px] font-black text-${it.c}-300">${it.d}</div><div class="text-[14px] text-slate-200 mt-0.5">${it.t}</div></div>`).join('')}
+          </div>
+        </div>
+      `;
+      document.getElementById('calSep').onclick = () => { calMonth = 'sep'; renderCalendar(); };
+      document.getElementById('calOct').onclick = () => { calMonth = 'oct'; renderCalendar(); };
+    }
+
+    /* --- PIN PAD --- */
+    function renderPin() {
+      const cfg = {
+        p1: { t: '私密相簿密碼', h: '提示：行事曆 9 月意外日', ans: '0904' },
+        n3: { t: '加密筆記密碼', h: '提示：行事曆 10 月交證據日', ans: '1028' },
+        v3: { t: '加密錄音密碼', h: '提示：未知號碼語音信箱', ans: '0217' }
+      }[pinTarget];
+
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col items-center justify-center p-5 fade-up">
+          <div class="text-3xl mb-1">🔒</div>
+          <h2 class="text-[18.5px] font-black text-slate-100">${cfg.t}</h2>
+          <p class="text-[13px] text-slate-300 text-center mt-1">${cfg.h}</p>
+          <div class="flex gap-3 my-4">
+            ${[0,1,2,3].map(i => `<span class="w-3.5 h-3.5 rounded-full border-2 border-cyan-300 ${i<pinBuffer.length?'bg-cyan-300':''}"></span>`).join('')}
+          </div>
+          <div class="grid grid-cols-3 gap-2.5 w-full max-w-[230px]">
+            ${['1','2','3','4','5','6','7','8','9','C','0','⌫'].map(k => `<button data-k="${k}" class="h-12 rounded-xl glass text-[18px] font-black text-white active:scale-95 transition">${k}</button>`).join('')}
+          </div>
+        </div>
+      `;
+      phoneEl.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+        const k = b.dataset.k;
+        if (k === 'C') pinBuffer = '';
+        else if (k === '⌫') pinBuffer = pinBuffer.slice(0, -1);
+        else if (pinBuffer.length < 4) pinBuffer += k;
+        AudioSys.tap();
+        if (pinBuffer.length === 4) {
+          drainBattery(1);
+          if (state.battery <= 0) return renderPhone();
+          if (pinBuffer === cfg.ans) {
+            AudioSys.unlock();
+            if (pinTarget === 'p1') { state.unlockedSecretPhoto = true; saveState(); goPhone('photos', 'p1', true); maybeTriggerEvent2(); }
+            else if (pinTarget === 'n3') { state.unlockedNote3 = true; addClue('c_note_rule'); saveState(); goPhone('notes', 'n3', true); }
+            else { state.unlockedVoice3 = true; saveState(); goPhone('voice', null, true); maybeTriggerEvent2(); }
+            return;
+          } else {
+            AudioSys.error();
+            shakePhone();
+            pinBuffer = '';
+          }
+        }
+        renderPin();
+      });
+    }
+
+    function renderPolicePhone() {
+      nbTab = 'report';
+      if (window.innerWidth < 640) { mobileView = 'nb'; applyResponsiveLayout(); }
+      renderNotebook();
+      phoneEl.innerHTML = `
+        <div class="h-full flex flex-col items-center justify-center p-6 text-center gap-3 fade-up">
+          <div class="text-4xl">🚨</div>
+          <div class="text-[18px] font-black text-white">已在右側開啟「通報警方」</div>
+          <p class="text-[14px] text-slate-300">請選擇真兇並勾選 2 項關鍵證據送出結案。</p>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. Right Pane: Zoomable & Pannable Detective Corkboard (2200 x 1500)
+     *************************************************************************/
+    const nbBody = document.getElementById('nbBody');
+
+    function applyBoardTransform() {
+      const surf = document.getElementById('boardSurface');
+      const readout = document.getElementById('zoomReadout');
+      if (!surf) return;
+      const { zoom, panX, panY } = state.boardView;
+      surf.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+      if (readout) readout.textContent = `${Math.round(zoom * 100)}%`;
+    }
+
+    function clampBoardZoom(z) {
+      return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, +z.toFixed(3)));
+    }
+
+    function zoomAtPoint(nextZoom, screenX, screenY) {
+      const vp = document.getElementById('boardViewport');
+      if (!vp) return;
+      const oldZ = state.boardView.zoom;
+      const newZ = clampBoardZoom(nextZoom);
+      if (oldZ === newZ) return;
+      const lx = (screenX - state.boardView.panX) / oldZ;
+      const ly = (screenY - state.boardView.panY) / oldZ;
+      state.boardView.zoom = newZ;
+      state.boardView.panX = screenX - lx * newZ;
+      state.boardView.panY = screenY - ly * newZ;
+      saveState();
+      applyBoardTransform();
+    }
+
+    function fitToView() {
+      const vp = document.getElementById('boardViewport');
+      if (!vp) return;
+      const vw = vp.clientWidth || 640;
+      const vh = vp.clientHeight || 520;
+      const items = [
+        ...state.foundClues.map(id => {
+          const p = state.cardPos[id] || { x: 120, y: 120 };
+          return { x: p.x, y: p.y, w: CARD_W, h: CARD_H };
+        }),
+        ...state.stickies.map(s => ({ x: s.x, y: s.y, w: 232, h: 165 }))
+      ];
+      if (items.length === 0) {
+        state.boardView = { zoom: 0.85, panX: Math.round((vw - BOARD_W * 0.85) / 2), panY: Math.round((vh - BOARD_H * 0.85) / 2) };
+      } else {
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        items.forEach(it => {
+          minX = Math.min(minX, it.x);
+          minY = Math.min(minY, it.y);
+          maxX = Math.max(maxX, it.x + it.w);
+          maxY = Math.max(maxY, it.y + it.h);
+        });
+        const pad = 70;
+        const bw = (maxX - minX) + pad * 2;
+        const bh = (maxY - minY) + pad * 2;
+        const z = clampBoardZoom(Math.min(vw / bw, vh / bh, 1.08));
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        state.boardView = {
+          zoom: z,
+          panX: vw / 2 - cx * z,
+          panY: vh / 2 - cy * z
+        };
+      }
+      saveState();
+      applyBoardTransform();
+    }
+
+    function autoArrangeBoard() {
+      state.foundClues.forEach((id, i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        state.cardPos[id] = {
+          x: 80 + col * 290,
+          y: 90 + row * 215,
+          rot: ((i * 5) % 3 - 1) * 0.6
+        };
+      });
+      state.stickies.forEach((st, i) => {
+        st.x = 1320;
+        st.y = 90 + i * 200;
+        st.rot = ((i % 3) - 1) * 0.8;
+      });
+      saveState();
+      renderNotebook();
+      requestAnimationFrame(fitToView);
+    }
+
+    function focusLatestClue() {
+      const vp = document.getElementById('boardViewport');
+      if (!vp || state.foundClues.length === 0) return;
+      const lastId = state.foundClues[state.foundClues.length - 1];
+      const pos = state.cardPos[lastId];
+      if (!pos) return;
+      selectedCardId = lastId;
+      const z = Math.max(0.85, state.boardView.zoom);
+      state.boardView.zoom = z;
+      state.boardView.panX = vp.clientWidth / 2 - (pos.x + CARD_W / 2) * z;
+      state.boardView.panY = vp.clientHeight / 2 - (pos.y + CARD_H / 2) * z;
+      saveState();
+      renderNotebook();
+      applyBoardTransform();
+    }
+
+    function renderNotebook() {
+      document.querySelectorAll('.nb-tab-btn').forEach(btn => {
+        const active = btn.dataset.nbtab === nbTab;
+        btn.className = `nb-tab-btn flex-1 py-2.5 text-[14px] sm:text-[14.5px] font-bold transition border-b-[3px] ${active ? 'border-cyan-300 text-cyan-200 bg-sky-500/12' : 'border-transparent text-slate-400 hover:text-slate-200'}`;
+      });
+
+      if (nbTab === 'timeline') return renderTimelineTab();
+      if (nbTab === 'suspects') return renderSuspectsTab();
+      if (nbTab === 'report') return renderReportTab();
+
+      const totalPinned = state.foundClues.length + state.stickies.length;
+
+      nbBody.innerHTML = `
+        <!-- Zoomable Corkboard Toolbar -->
+        <div class="px-2.5 py-2 bg-slate-950/94 border-b border-slate-700/80 flex flex-wrap items-center justify-between gap-1.5 shrink-0 z-20">
+          <div class="flex flex-wrap items-center gap-1">
+            <button id="zoomOutBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-[17px] font-black flex items-center justify-center" title="縮小">－</button>
+            <button id="zoomReadout" class="h-8 min-w-[54px] px-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-600 text-cyan-300 text-[13px] font-black" title="點擊重設為 100%">${Math.round(state.boardView.zoom * 100)}%</button>
+            <button id="zoomInBtn" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-[17px] font-black flex items-center justify-center" title="放大">＋</button>
+            <button id="fitViewBtn" class="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[12.5px] font-bold">符合畫面</button>
+            <button id="autoArrangeBtn" class="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-[12.5px] font-bold">自動排列</button>
+            <button id="focusLatestBtn" class="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-cyan-200 text-[12.5px] font-bold">定位最新</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-1">
+            <button id="addStickyBtn" class="h-8 px-2.5 rounded-lg bg-amber-900/65 hover:bg-amber-800/75 border border-amber-400/55 text-amber-100 text-[12.5px] font-bold">＋ 便利貼</button>
+            <button id="toggleLinkMode" class="h-8 px-2.5 rounded-lg text-[12.5px] font-bold border transition ${linkMode ? 'bg-amber-400 border-white text-slate-950' : 'bg-rose-950/60 border-rose-500/60 text-rose-200 hover:bg-rose-900/70'}">
+              ${linkMode ? '✕ 結束連線' : '紅線連線'}
+            </button>
+            <button id="toggleLinksBarBtn" class="h-8 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-[12.5px] font-bold">
+              連線 (${state.links.length})
+            </button>
+            <span class="text-[12.5px] font-bold text-amber-200 px-2 py-1 rounded bg-amber-500/15 border border-amber-400/30">已釘 ${totalPinned}</span>
+          </div>
+        </div>
+
+        ${linkMode ? `<div class="px-3 py-1.5 bg-amber-500/20 border-b border-amber-400/40 text-[13px] font-bold text-amber-200 text-center shrink-0">紅線連線模式：請依序點擊兩張卡片建立關聯（再點一次可取消）</div>` : ''}
+
+        <!-- Collapsible Connection Chips Bar -->
+        ${showLinksBar ? `
+          <div class="px-3 py-2 bg-slate-900/95 border-b border-slate-700 flex flex-wrap gap-1.5 shrink-0 max-h-[84px] overflow-y-auto">
+            ${state.links.length === 0 ? `<span class="text-[12.5px] text-slate-400">尚未建立任何紅線連線</span>` : state.links.map(ln => `
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-950/80 border border-rose-400/60 text-[12px] font-bold text-rose-100">
+                ${ln.label}
+                <button data-dellink="${ln.id}" class="text-rose-300 hover:text-white">✕</button>
+              </span>
+            `).join('')}
+          </div>
+        ` : ''}
+
+        <!-- Infinite-feel Zoomable & Pannable Viewport -->
+        <div id="boardViewport" class="board-viewport">
+          <div id="boardSurface" class="board-surface">
+            <!-- Pixel-accurate 3-layer SVG overlay inside exact same transform wrapper -->
+            <svg id="yarnSvg" width="2200" height="1500" viewBox="0 0 2200 1500" class="pointer-events-none absolute inset-0 z-10 overflow-visible"></svg>
+
+            ${state.foundClues.map(id => {
+              const c = CLUE_MAP[id];
+              if (!c) return '';
+              const pos = state.cardPos[id] || { x: 120, y: 120, rot: 0 };
+              const crossed = state.crossedIds.includes(id);
+              const isSel = selectedCardId === id;
+              const pinCls = c.kind === 'core' ? 'pin-red' : c.kind === 'fake' ? 'pin-amber' : 'pin-cyan';
+              return `
+                <div id="bcard-${id}" data-cid="${id}" class="board-card ${crossed?'crossed':''} ${isSel?'selected':''} ${linkSrcId===id?'linking-src':''}" style="left:${pos.x}px;top:${pos.y}px;transform:rotate(${pos.rot}deg);">
+                  <span class="pushpin ${pinCls}"></span>
+                  ${crossed ? `<span class="fake-stamp">假證詞</span>` : ''}
+                  <div class="flex items-center justify-between gap-1 mb-1">
+                    <span class="text-[11.5px] font-bold px-1.5 py-0.5 rounded ${c.kind==='core'?'bg-rose-500/20 text-rose-300':c.kind==='fake'?'bg-amber-500/20 text-amber-300':'bg-sky-500/20 text-cyan-300'}">${c.source}</span>
+                    <span class="text-[11.5px] text-slate-400">${c.time}</span>
+                  </div>
+                  <div class="text-[14.5px] font-black text-slate-100 leading-snug mb-1">${c.title}</div>
+                  <p class="card-body-text text-[13px] text-slate-300 leading-snug mb-2.5">${c.text}</p>
+                  <div class="flex items-center gap-1.5">
+                    <button data-linkbtn="${id}" class="flex-1 py-1 rounded bg-slate-800 hover:bg-amber-600/40 border border-slate-600 text-[12px] font-bold text-amber-200">拉線</button>
+                    <button data-crossbtn="${id}" class="flex-1 py-1 rounded bg-slate-800 hover:bg-rose-700/40 border border-slate-600 text-[12px] font-bold text-rose-200">${crossed?'還原':'劃掉假證詞'}</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+
+            ${state.stickies.map(st => `
+              <div id="bcard-${st.id}" data-sid="${st.id}" class="board-card sticky ${selectedCardId===st.id?'selected':''} ${linkSrcId===st.id?'linking-src':''}" style="left:${st.x}px;top:${st.y}px;transform:rotate(${st.rot}deg);">
+                <span class="pushpin pin-gold"></span>
+                <textarea data-stxt="${st.id}" rows="3" class="w-full bg-transparent text-[13.5px] text-amber-100 placeholder-amber-300/60 focus:outline-none resize-none leading-snug mb-2" placeholder="寫下你的推理…">${st.text}</textarea>
+                <div class="flex items-center gap-1.5">
+                  <button data-linkbtn="${st.id}" class="flex-1 py-1 rounded bg-amber-950/70 border border-amber-500/40 text-[12px] font-bold text-amber-200">拉線</button>
+                  <button data-delsticky="${st.id}" class="px-2.5 py-1 rounded bg-rose-900/70 border border-rose-500/40 text-[12px] font-bold text-rose-200">刪除</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          ${totalPinned === 0 ? `
+            <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
+              <div class="text-center max-w-[320px] rounded-2xl p-5 bg-slate-950/80 border border-dashed border-slate-600">
+                <div class="text-3xl mb-2">📌</div>
+                <div class="text-[16px] font-bold text-slate-100">寬敞的軟木塞線索板</div>
+                <p class="text-[13.5px] text-slate-400 mt-1">在左側手機調查後，線索會自動釘在畫布上。可用滑鼠滾輪縮放、拖曳空白處平移。</p>
+              </div>
+            </div>
+          ` : ''}
+
+          <!-- Subtle Bottom-Left Helper Pill -->
+          <div class="pointer-events-none absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-slate-950/85 border border-slate-700/80 text-[12px] font-bold text-slate-300 shadow-lg">
+            滾輪縮放 · 拖曳空白處平移
+          </div>
+        </div>
+      `;
+
+      applyBoardTransform();
+      bindCorkboardEvents();
+      requestAnimationFrame(drawYarn);
+    }
+
+    function bindCorkboardEvents() {
+      const vp = document.getElementById('boardViewport');
+      const surf = document.getElementById('boardSurface');
+      if (!vp || !surf) return;
+
+      document.getElementById('zoomOutBtn').onclick = () => zoomAtPoint(state.boardView.zoom - 0.15, vp.clientWidth / 2, vp.clientHeight / 2);
+      document.getElementById('zoomInBtn').onclick = () => zoomAtPoint(state.boardView.zoom + 0.15, vp.clientWidth / 2, vp.clientHeight / 2);
+      document.getElementById('zoomReadout').onclick = () => zoomAtPoint(1.0, vp.clientWidth / 2, vp.clientHeight / 2);
+      document.getElementById('fitViewBtn').onclick = fitToView;
+      document.getElementById('autoArrangeBtn').onclick = autoArrangeBoard;
+      document.getElementById('focusLatestBtn').onclick = focusLatestClue;
+
+      document.getElementById('toggleLinkMode').onclick = () => {
+        linkMode = !linkMode;
+        if (!linkMode) { linkSrcId = null; liveCursorLogical = null; }
+        renderNotebook();
+      };
+
+      document.getElementById('toggleLinksBarBtn').onclick = () => {
+        showLinksBar = !showLinksBar;
+        renderNotebook();
+      };
+
+      nbBody.querySelectorAll('[data-dellink]').forEach(b => b.onclick = () => {
+        state.links = state.links.filter(l => l.id !== b.dataset.dellink);
+        saveState();
+        renderNotebook();
+      });
+
+      document.getElementById('addStickyBtn').onclick = () => {
+        const c = getViewportCenterLogical();
+        const id = 'st_' + Date.now();
+        state.stickies.push({
+          id,
+          text: '',
+          x: Math.round(c.x + (state.stickies.length % 3) * 18),
+          y: Math.round(c.y + (state.stickies.length % 3) * 18),
+          rot: ((state.stickies.length * 3) % 5 - 2) * 0.9
+        });
+        saveState();
+        AudioSys.tap();
+        renderNotebook();
+      };
+
+      surf.querySelectorAll('[data-crossbtn]').forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        const id = b.dataset.crossbtn;
+        if (state.crossedIds.includes(id)) state.crossedIds = state.crossedIds.filter(x => x !== id);
+        else state.crossedIds.push(id);
+        saveState();
+        AudioSys.tap();
+        renderNotebook();
+      });
+
+      surf.querySelectorAll('[data-delsticky]').forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        const id = b.dataset.delsticky;
+        state.stickies = state.stickies.filter(s => s.id !== id);
+        state.links = state.links.filter(l => l.a !== id && l.b !== id);
+        saveState();
+        renderNotebook();
+      });
+
+      surf.querySelectorAll('[data-stxt]').forEach(ta => {
+        ta.oninput = () => {
+          const st = state.stickies.find(s => s.id === ta.dataset.stxt);
+          if (st) { st.text = ta.value; saveState(); }
+        };
+      });
+
+      const handleLinkPick = id => {
+        if (!linkSrcId) { linkSrcId = id; AudioSys.tap(); return renderNotebook(); }
+        if (linkSrcId === id) { linkSrcId = null; liveCursorLogical = null; return renderNotebook(); }
+        const a = linkSrcId, b = id;
+        linkSrcId = null; liveCursorLogical = null;
+        if (state.links.some(l => (l.a===a && l.b===b) || (l.a===b && l.b===a))) return renderNotebook();
+        const match = LINK_DICT.find(d => (d.a===a && d.b===b) || (d.a===b && d.b===a));
+        state.links.push({
+          id: 'ln_' + Date.now(),
+          a, b,
+          kind: match ? match.kind : 'custom',
+          label: match ? match.label : '🔗 自訂關聯'
+        });
+        saveState();
+        AudioSys.link();
+        showToast('紅線已建立', match ? match.label : '自訂關聯', match ? '⚡' : '🔗');
+        renderNotebook();
+      };
+
+      surf.querySelectorAll('[data-linkbtn]').forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        handleLinkPick(b.dataset.linkbtn);
+      });
+
+      /* Accurate Card Dragging at Any Zoom Level (delta / zoom) */
+      surf.querySelectorAll('.board-card').forEach(card => {
+        card.addEventListener('pointerdown', e => {
+          if (['BUTTON', 'TEXTAREA', 'INPUT'].includes(e.target.tagName)) return;
+          e.stopPropagation();
+          const id = card.dataset.cid || card.dataset.sid;
+          if (linkMode) return handleLinkPick(id);
+
+          selectedCardId = id;
+          const startX = e.clientX, startY = e.clientY;
+          const origL = parseFloat(card.style.left) || 0;
+          const origT = parseFloat(card.style.top) || 0;
+          const cardW = card.classList.contains('sticky') ? 232 : CARD_W;
+          card.classList.add('dragging');
+          card.setPointerCapture(e.pointerId);
+
+          const onMove = ev => {
+            const z = state.boardView.zoom || 1;
+            const nx = Math.max(20, Math.min(BOARD_W - cardW - 20, origL + (ev.clientX - startX) / z));
+            const ny = Math.max(20, Math.min(BOARD_H - CARD_H - 20, origT + (ev.clientY - startY) / z));
+            card.style.left = `${nx}px`;
+            card.style.top = `${ny}px`;
+            if (state.cardPos[id]) { state.cardPos[id].x = nx; state.cardPos[id].y = ny; }
+            const st = state.stickies.find(s => s.id === id);
+            if (st) { st.x = nx; st.y = ny; }
+            drawYarn();
+          };
+          const onUp = () => {
+            card.classList.remove('dragging');
+            card.removeEventListener('pointermove', onMove);
+            card.removeEventListener('pointerup', onUp);
+            saveState();
+            drawYarn();
+          };
+          card.addEventListener('pointermove', onMove);
+          card.addEventListener('pointerup', onUp);
+        });
+      });
+
+      /* Cursor-Centered Wheel / Trackpad Zoom */
+      vp.addEventListener('wheel', e => {
+        e.preventDefault();
+        const rect = vp.getBoundingClientRect();
+        const sx = e.clientX - rect.left;
+        const sy = e.clientY - rect.top;
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        zoomAtPoint(state.boardView.zoom * factor, sx, sy);
+      }, { passive: false });
+
+      /* Background Panning (mouse / single touch) */
+      let isPanning = false, pStartX = 0, pStartY = 0, basePX = 0, basePY = 0;
+      vp.addEventListener('pointerdown', e => {
+        if (e.target.closest('.board-card')) return;
+        isPanning = true;
+        pStartX = e.clientX; pStartY = e.clientY;
+        basePX = state.boardView.panX; basePY = state.boardView.panY;
+        vp.classList.add('panning');
+        vp.setPointerCapture(e.pointerId);
+      });
+      vp.addEventListener('pointermove', e => {
+        if (linkSrcId) {
+          const rect = vp.getBoundingClientRect();
+          liveCursorLogical = {
+            x: (e.clientX - rect.left - state.boardView.panX) / state.boardView.zoom,
+            y: (e.clientY - rect.top - state.boardView.panY) / state.boardView.zoom
+          };
+          drawYarn();
+        }
+        if (!isPanning) return;
+        state.boardView.panX = basePX + (e.clientX - pStartX);
+        state.boardView.panY = basePY + (e.clientY - pStartY);
+        applyBoardTransform();
+      });
+      const endPan = () => {
+        if (!isPanning) return;
+        isPanning = false;
+        vp.classList.remove('panning');
+        saveState();
+      };
+      vp.addEventListener('pointerup', endPan);
+      vp.addEventListener('pointercancel', endPan);
+
+      /* Two-Finger Touch Pinch Zoom */
+      let pinchDist = null;
+      vp.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) {
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          pinchDist = Math.hypot(dx, dy);
+        }
+      }, { passive: true });
+      vp.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && pinchDist) {
+          e.preventDefault();
+          const dx = e.touches[0].clientX - e.touches[1].clientX;
+          const dy = e.touches[0].clientY - e.touches[1].clientY;
+          const dist = Math.hypot(dx, dy);
+          const rect = vp.getBoundingClientRect();
+          const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+          const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+          const ratio = dist / pinchDist;
+          pinchDist = dist;
+          zoomAtPoint(state.boardView.zoom * ratio, mx, my);
+        }
+      }, { passive: false });
+      vp.addEventListener('touchend', () => { pinchDist = null; }, { passive: true });
+    }
+
+    function getCardAnchor(id) {
+      const p = state.cardPos[id];
+      if (p) return { x: p.x + CARD_W / 2, y: p.y + 4 };
+      const st = state.stickies.find(s => s.id === id);
+      if (st) return { x: st.x + 116, y: st.y + 4 };
+      return null;
+    }
+
+    /* Pixel-Accurate 3-Layer High-Contrast SVG Yarn Inside Logical Wrapper */
+    function drawYarn() {
+      const svg = document.getElementById('yarnSvg');
+      if (!svg) return;
+      let html = '';
+
+      state.links.forEach(ln => {
+        const a = getCardAnchor(ln.a);
+        const b = getCardAnchor(ln.b);
+        if (!a || !b) return;
+        const mx = (a.x + b.x) / 2;
+        const my = (a.y + b.y) / 2 + 44;
+        const d = `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`;
+        const col = ln.kind === 'contra' ? '#fb7185' : '#fbbf24';
+        const pillBg = ln.kind === 'contra' ? '#e11d48' : '#d97706';
+
+        html += `
+          <g>
+            <path d="${d}" fill="none" stroke="#020617" stroke-width="8" stroke-linecap="round"/>
+            <path d="${d}" fill="none" stroke="${col}" stroke-width="4" stroke-linecap="round"/>
+            <path d="${d}" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="9 12" stroke-linecap="round" class="dash-flow"/>
+            <circle cx="${a.x}" cy="${a.y}" r="6.5" fill="${col}" stroke="#fff" stroke-width="2.2"/>
+            <circle cx="${b.x}" cy="${b.y}" r="6.5" fill="${col}" stroke="#fff" stroke-width="2.2"/>
+            <g class="pointer-events-auto cursor-pointer" data-editln="${ln.id}" transform="translate(${mx}, ${(a.y+b.y)/2 + 22})">
+              <rect x="-56" y="-13" width="112" height="26" rx="13" fill="${pillBg}" stroke="#fff" stroke-width="1.8"/>
+              <text x="0" y="4.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">${ln.label}</text>
+            </g>
+          </g>
+        `;
+      });
+
+      if (linkSrcId && liveCursorLogical) {
+        const s = getCardAnchor(linkSrcId);
+        if (s) {
+          html += `<line x1="${s.x}" y1="${s.y}" x2="${liveCursorLogical.x}" y2="${liveCursorLogical.y}" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round"/>`;
+        }
+      }
+
+      svg.innerHTML = html;
+      svg.querySelectorAll('[data-editln]').forEach(g => g.onclick = e => {
+        e.stopPropagation();
+        editingLinkId = g.dataset.editln;
+        const ln = state.links.find(l => l.id === editingLinkId);
+        if (!ln) return;
+        document.getElementById('linkLabelInput').value = ln.label;
+        document.getElementById('linkEditModal').classList.remove('hidden');
+      });
+    }
+
+    document.getElementById('cancelLinkEditBtn').onclick = () => document.getElementById('linkEditModal').classList.add('hidden');
+    document.getElementById('deleteLinkBtn').onclick = () => {
+      state.links = state.links.filter(l => l.id !== editingLinkId);
+      saveState();
+      document.getElementById('linkEditModal').classList.add('hidden');
+      renderNotebook();
+    };
+    document.getElementById('saveLinkEditBtn').onclick = () => {
+      const ln = state.links.find(l => l.id === editingLinkId);
+      if (ln) {
+        ln.label = document.getElementById('linkLabelInput').value.trim() || '🔗 自訂關聯';
+        saveState();
+      }
+      document.getElementById('linkEditModal').classList.add('hidden');
+      renderNotebook();
+    };
+
+    /* --- TIMELINE TAB --- */
+    function renderTimelineTab() {
+      const list = state.foundClues.map(id => CLUE_MAP[id]).filter(Boolean).sort((a,b) => a.time.localeCompare(b.time));
+      nbBody.innerHTML = `
+        <div class="flex-1 scroll-y p-4 space-y-3">
+          ${list.length === 0 ? `<div class="glass rounded-2xl p-6 text-center text-slate-400">尚未發現時間軸事件。</div>` : list.map(c => `
+            <div class="glass rounded-xl p-3.5 border-l-4 ${c.kind==='core'?'border-rose-500':c.kind==='fake'?'border-amber-400':'border-cyan-400'}">
+              <div class="flex justify-between text-[13px] font-bold mb-0.5"><span class="text-cyan-300">${c.time}</span><span class="text-slate-300">${c.person}</span></div>
+              <div class="text-[15.5px] font-bold text-slate-100">${c.title}</div>
+              <p class="text-[14px] text-slate-300 mt-0.5 leading-snug">${c.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    /* --- SUSPECTS TAB --- */
+    function renderSuspectsTab() {
+      const people = [
+        { name: '周明德', role: '1402 號鄰居／仁安診所醫師／副主委' },
+        { name: '許哲豪', role: '語涵前男友' },
+        { name: '江欣怡', role: '閨蜜／房仲' },
+        { name: '陳國偉', role: '晴嵐寓所總幹事' }
+      ];
+      nbBody.innerHTML = `
+        <div class="flex-1 scroll-y p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${people.map(p => {
+            const notes = state.foundClues.map(id => CLUE_MAP[id]).filter(c => c && c.person === p.name);
+            return `
+              <div class="glass rounded-2xl p-4 space-y-2">
+                <div>
+                  <div class="text-[17px] font-black text-white">${p.name}</div>
+                  <div class="text-[13.5px] text-cyan-300">${p.role}</div>
+                </div>
+                <div class="space-y-1.5 text-[13.5px] text-slate-200">
+                  ${notes.length === 0 ? `<div class="text-slate-400">尚未蒐集到相關線索</div>` : notes.map(n => `<div class="p-2 rounded-lg bg-slate-950/60 border border-slate-700/70">• ${n.title}</div>`).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    /* --- ACCUSATION / REPORT TAB --- */
+    function renderReportTab() {
+      if (state.status === 'won') {
+        const rank = state.battery === 0 ? '壓線奇蹟（0% 死機破案！）' : state.hearts === 3 ? 'S級・神速破案' : 'A級・成功偵破';
+        nbBody.innerHTML = `
+          <div class="flex-1 scroll-y p-5 flex flex-col items-center justify-center text-center gap-4 siren-overlay">
+            <div class="text-5xl">🚓</div>
+            <div class="px-4 py-1.5 rounded-xl bg-emerald-600/30 border-2 border-emerald-400 text-emerald-200 text-[18px] font-black">${rank}</div>
+            <h2 class="text-[22px] font-black text-white">林語涵已在 14 樓水塔後方獲救！</h2>
+            <p class="text-[15px] text-slate-200 max-w-[460px] leading-relaxed">
+              警方封鎖晴嵐寓所 14 樓並逮捕<strong>周明德</strong>，查獲 1404 暗門、M-03 遠端斷電與偽造告別訊息鐵證。
+            </p>
+            <div class="text-[14px] text-cyan-300">剩餘電量：${state.battery}% · 已釘線索：${state.foundClues.length} · 紅線：${state.links.length}</div>
+            <button id="winResetBtn" class="px-8 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-black text-[15.5px]">重新遊玩</button>
+          </div>
+        `;
+        document.getElementById('winResetBtn').onclick = resetGame;
+        return;
+      }
+
+      if (state.status === 'gameover') {
+        nbBody.innerHTML = `
+          <div class="flex-1 scroll-y p-6 flex flex-col items-center justify-center text-center gap-4">
+            <div class="text-5xl">🖤</div>
+            <h2 class="text-[22px] font-black text-rose-500">信任值歸零 — 警方中止受理</h2>
+            <p class="text-[15px] text-slate-300">連續指認錯誤耗盡了警方對這通匿名報案的信任。</p>
+            <button id="overResetBtn" class="px-8 py-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white font-black text-[15.5px]">重新開始</button>
+          </div>
+        `;
+        document.getElementById('overResetBtn').onclick = resetGame;
+        return;
+      }
+
+      const suspects = ['周明德', '許哲豪', '江欣怡', '陳國偉'];
+      const clues = state.foundClues.map(id => CLUE_MAP[id]).filter(Boolean);
+
+      nbBody.innerHTML = `
+        <div class="flex-1 scroll-y p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-[18.5px] font-black text-white">🚨 通報警方指認真兇</h2>
+            <span class="text-[17px]">${'❤️'.repeat(state.hearts)}${'🖤'.repeat(3 - state.hearts)}</span>
+          </div>
+
+          ${reportBanner ? `<div class="rounded-xl p-3 text-center text-[15px] font-black border ${reportBanner.k==='warn'?'bg-amber-950/60 border-amber-400 text-amber-200':'bg-rose-950/70 border-rose-500 text-rose-100'}">${reportBanner.t}</div>` : ''}
+
+          <div>
+            <div class="text-[14.5px] font-bold text-slate-300 mb-2">① 選擇 1 位真兇</div>
+            <div class="grid grid-cols-2 gap-2">
+              ${suspects.map(s => `<button data-sus="${s}" class="py-2.5 rounded-xl text-[15.5px] font-bold border ${state.selectedSuspect===s?'bg-rose-600 border-white text-white':'glass border-slate-600 text-slate-100'}">${s}</button>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[14.5px] font-bold text-slate-300 mb-2">② 勾選 2 項關鍵證據（已選 ${state.selectedEvidence.length}/2）</div>
+            <div class="space-y-1.5">
+              ${clues.length === 0 ? `<div class="glass p-3.5 rounded-xl text-[14px] text-slate-400">尚未蒐集任何證據</div>` : clues.map(c => `
+                <button data-ev="${c.id}" class="w-full text-left rounded-xl p-3 border text-[14.5px] ${state.selectedEvidence.includes(c.id)?'bg-sky-600/30 border-cyan-300 text-white':'glass border-slate-700 text-slate-200'}">
+                  ${state.selectedEvidence.includes(c.id)?'☑':'☐'} [${c.source}] ${c.title}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <button id="submitReportBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white text-[16.5px] font-black shadow-lg active:scale-[0.98] transition">送出通報</button>
+        </div>
+      `;
+
+      nbBody.querySelectorAll('[data-sus]').forEach(b => b.onclick = () => { state.selectedSuspect = b.dataset.sus; saveState(); renderReportTab(); });
+      nbBody.querySelectorAll('[data-ev]').forEach(b => b.onclick = () => {
+        const id = b.dataset.ev;
+        if (state.selectedEvidence.includes(id)) state.selectedEvidence = state.selectedEvidence.filter(x => x !== id);
+        else if (state.selectedEvidence.length < 2) state.selectedEvidence.push(id);
+        saveState();
+        renderReportTab();
+      });
+
+      document.getElementById('submitReportBtn').onclick = () => {
+        if (!state.selectedSuspect || state.selectedEvidence.length < 2) {
+          reportBanner = { k: 'warn', t: '好像還缺少什麼' };
+          AudioSys.tap();
+          return renderReportTab();
+        }
+        const okSus = state.selectedSuspect === '周明德';
+        const coreCount = state.selectedEvidence.filter(id => CORE_EVIDENCE_IDS.includes(id)).length;
+        if (!okSus || coreCount < 2) {
+          state.hearts = Math.max(0, state.hearts - 1);
+          saveState();
+          AudioSys.error();
+          flashRed();
+          reportBanner = { k: 'err', t: '好像不對再想想' };
+          if (state.hearts === 0) { state.status = 'gameover'; saveState(); }
+          updateHeaderUI();
+          return renderReportTab();
+        }
+        state.status = 'won';
+        saveState();
+        AudioSys.sirenWin();
+        updateHeaderUI();
+        renderReportTab();
+      };
+    }
+
+    /*************************************************************************
+     * 10. Global Wiring & Boot
+     *************************************************************************/
+    document.getElementById('startGameBtn').onclick = () => {
+      AudioSys.init();
+      AudioSys.unlock();
+      state.started = true;
+      saveState();
+      document.getElementById('openingOverlay').classList.add('hidden');
+      renderAll();
+    };
+    if (state.started) document.getElementById('openingOverlay').classList.add('hidden');
+
+    document.getElementById('phoneHomeBarBtn').onclick = () => goPhone('home', null, true);
+    document.getElementById('phoneBackBtn').onclick = () => {
+      if (phoneSub) goPhone(phoneScreen, null, true);
+      else if (phoneScreen === 'pin') goPhone(pinTarget === 'p1' ? 'photos' : pinTarget === 'n3' ? 'notes' : 'voice', null, true);
+      else goPhone('home', null, true);
+    };
+    document.getElementById('phonePowerSaveBtn').onclick = () => {
+      AudioSys.tap();
+      state.lowPowerMode = !state.lowPowerMode;
+      saveState();
+      updateBatteryUI();
+      showToast(state.lowPowerMode ? '已開啟省電模式' : '已關閉省電模式', state.lowPowerMode ? '螢幕背景耗電速度減半' : '恢復正常耗電', '🔋');
+    };
+
+    document.querySelectorAll('.nb-tab-btn').forEach(btn => {
+      btn.onclick = () => { AudioSys.tap(); nbTab = btn.dataset.nbtab; renderNotebook(); };
+    });
+
+    document.getElementById('mobTabPhone').onclick = () => { mobileView = 'phone'; applyResponsiveLayout(); };
+    document.getElementById('mobTabNb').onclick = () => {
+      mobileView = 'nb'; unreadNb = 0; applyResponsiveLayout(); updateHeaderUI(); requestAnimationFrame(drawYarn);
+    };
+
+    document.getElementById('soundToggleBtn').onclick = () => {
+      AudioSys.init();
+      state.muted = !state.muted;
+      AudioSys.setMuted(state.muted);
+      saveState();
+      updateHeaderUI();
+    };
+
+    document.getElementById('resetSaveBtn').onclick = () => document.getElementById('resetModal').classList.remove('hidden');
+    document.getElementById('cancelResetBtn').onclick = () => document.getElementById('resetModal').classList.add('hidden');
+    document.getElementById('confirmResetBtn').onclick = () => {
+      document.getElementById('resetModal').classList.add('hidden');
+      resetGame();
+    };
+
+    window.addEventListener('resize', () => {
+      applyResponsiveLayout();
+      requestAnimationFrame(drawYarn);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
